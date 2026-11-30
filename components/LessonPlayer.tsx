@@ -254,9 +254,16 @@ export default function LessonPlayer({ slug, lessonIndex, title, cards, question
         <h2>{c.title}</h2>
         {/* One slot only: the previous card's visual is gone before the next one mounts. */}
         {c.visual && <LessonVisual id={c.visual} look={look} instant={seen.has(step)} />}
-        <div className="lesson-text" key={step}>
-          {c.text.split("\n\n").map((para, i) => <p key={i}>{para}</p>)}
-        </div>
+        {/* The prose is reinforcement, not the lesson: the diagram narrates the
+            story, so the paragraphs wait behind a disclosure instead of greeting
+            the learner with a wall of text. */}
+        <details className="lesson-text-details">
+          <summary>Read the explanation</summary>
+          <div className="lesson-text" key={step}>
+            {c.text.split("\n\n").map((para, i) => <p key={i}>{para}</p>)}
+          </div>
+        </details>
+
         <div className="actions">
           {backButton}
           <button className="btn" onClick={next}>Continue</button>
