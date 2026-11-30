@@ -65,20 +65,41 @@ a { color: inherit; text-decoration: none; }
 .card small { margin-top: auto; padding-top: 0.75rem; font-weight: 700; }
 
 /* Path */
-/* A plain column of nodes. No road, no perspective on the list: the only 3D cue
-   is the lesson disc itself, which is tilted like a small platform so the guide
-   can stand on it. */
+/* A flat column of nodes that steps left and right. The only 3D cue is the
+   node itself: each lesson is a small platform, tilted so you look down onto
+   its top surface, with a solid side wall beneath it. The number sits beside
+   the platform so the surface is free for the guide to stand on. */
 .path-stage { perspective: 760px; perspective-origin: 50% 42%; margin-top: 2.5rem; }
 .path {
-  position: relative; display: flex; flex-direction: column; align-items: center;
-  gap: 2.3rem; margin-top: 2.5rem;
+  position: relative; display: flex; flex-direction: column; align-items: stretch;
+  gap: 1.5rem; margin-top: 2.5rem;
 }
-.node { position: relative; width: 20rem; }
-.node-link { display: flex; align-items: center; gap: 1rem; }
+.node { position: relative; width: min(21rem, 100%); }
+.node:nth-child(odd) { align-self: flex-start; }
+.node:nth-child(even) { align-self: flex-end; }
+.node-link { display: flex; align-items: center; gap: 0.85rem; }
+.node:nth-child(even) .node-link { flex-direction: row-reverse; }
+.node-meta { display: flex; align-items: center; gap: 0.6rem; min-width: 0; }
+.node:nth-child(even) .node-meta { flex-direction: row-reverse; text-align: right; }
+.node-num {
+  flex: none; display: grid; place-items: center; width: 1.7rem; height: 1.7rem;
+  border-radius: 50%; border: 2px solid var(--green); color: var(--fg);
+  font: 700 0.8rem var(--font-display); line-height: 1;
+}
 /* The platform. The wrapper stays square so the tilted disc has room to be a
-   disc; the tilt itself lives on `.dot`. */
-.node-disc { position: relative; display: block; flex: none; width: 4.5rem; height: 4.5rem; }
-.dot { width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center; font: 700 1.5rem var(--font-display); background: var(--green); color: var(--on-green); box-shadow: 0 6px 0 rgba(122, 251, 106, 0.35); transform: rotateX(20deg); }
+   disc; the tilt lives on `.dot`, which is now an empty surface. */
+.node-disc { position: relative; display: block; flex: none; width: 5rem; height: 5rem; }
+.dot {
+  position: relative; display: block; width: 100%; height: 100%; border-radius: 50%;
+  border: 3px solid var(--green);
+  background: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.22), transparent 62%), var(--green);
+  --wall: #2f7f2b;
+  transform: rotateX(34deg);
+  box-shadow: 0 0.62rem 0 0 var(--wall), 0 1.15rem 1.4rem rgba(0, 0, 0, 0.32);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+/* A rim inside the top face, so the surface reads as a surface and not a hole. */
+.dot::before { content: ""; position: absolute; inset: 15%; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.28); }
 .node-label { font-weight: 700; }
 .node-label span { display: block; font-weight: 400; color: var(--muted); font-size: 0.9rem; }
 
@@ -88,9 +109,16 @@ a { color: inherit; text-decoration: none; }
   .node { width: 100%; transform: none !important; }
 }
 
-/* Path node states */
-.dot.todo { background: var(--surface); color: var(--fg); border: 3px solid var(--green); box-shadow: none; }
-.dot.skipped { background: transparent; color: var(--fg); border: 3px dashed var(--green); box-shadow: none; }
+/* Path node states — every state keeps its side wall, so a lesson that hasn't
+   been opened still looks like a solid platform rather than a flat ring. */
+.dot.todo {
+  --wall: rgba(122, 251, 106, 0.34);
+  background: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.06), transparent 62%), var(--surface);
+}
+.dot.skipped { --wall: rgba(122, 251, 106, 0.2); background: transparent; border-style: dashed; }
+.dot.skipped::before { border-style: dashed; }
+.node-num.done { background: var(--green); color: var(--on-green); }
+.node-num.skipped { border-style: dashed; }
 
 /* Lesson player */
 .player { max-width: 40rem; margin: 1.5rem auto 0; }
@@ -414,18 +442,25 @@ a.btn { display: inline-block; text-align: center; }
 /* Feet on the platform edge, body upright — deliberately outside the disc's tilt,
    so the mascot reads as standing on it rather than painted onto it. The shadow
    stays put while the body bobs; that counter-motion is what sells "standing". */
-.node-guide { position: absolute; left: 50%; bottom: calc(100% - 0.5rem); transform: translateX(-50%); pointer-events: none; }
+/* Feet on the platform's top surface. The disc is tilted harder now, so its
+   visible top edge sits lower than the box top — the mascot is dropped by that
+   amount to stay in contact with the surface it is standing on. */
+.node-guide { position: absolute; left: 50%; bottom: calc(100% - 0.9rem); transform: translateX(-50%); pointer-events: none; }
 .node-guide-body { display: block; animation: guide-bob 2.6s ease-in-out infinite; }
-.node-guide-shadow { position: absolute; left: 50%; bottom: 0.1rem; width: 2rem; height: 0.45rem; margin-left: -1rem; border-radius: 50%; background: rgba(0, 0, 0, 0.3); filter: blur(1px); }
+.node-guide-shadow { position: absolute; left: 50%; bottom: 0.3rem; width: 2.5rem; height: 0.5rem; margin-left: -1.25rem; border-radius: 50%; background: rgba(0, 0, 0, 0.3); filter: blur(1px); }
 @keyframes guide-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-.node.active .dot { transform: rotateX(20deg) scale(1.06); }
-.dot { transition: transform 0.3s ease; }
+.node.active .dot { transform: rotateX(34deg) scale(1.06); }
 
 .dot.next { animation: dot-pulse 1.8s ease-in-out infinite; }
-@keyframes dot-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(122, 251, 106, 0.55); } 50% { box-shadow: 0 0 0 10px rgba(122, 251, 106, 0); } }
+/* The pulse has to re-declare the side wall: a box-shadow animation replaces
+   the whole shadow, which would otherwise flatten the platform mid-pulse. */
+@keyframes dot-pulse {
+  0%, 100% { box-shadow: 0 0.62rem 0 0 var(--wall), 0 1.15rem 1.4rem rgba(0, 0, 0, 0.32), 0 0 0 0 rgba(122, 251, 106, 0.55); }
+  50% { box-shadow: 0 0.62rem 0 0 var(--wall), 0 1.15rem 1.4rem rgba(0, 0, 0, 0.32), 0 0 0 10px rgba(122, 251, 106, 0); }
+}
 
 @media (max-width: 800px) {
-  .node { width: 100%; max-width: 20rem; }
+  .node { width: min(19rem, 100%); }
 }
 
 /* ---------- Lesson teaching visuals ---------- */

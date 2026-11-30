@@ -348,4 +348,62 @@ export const BEATS: Record<string, Beat[]> = {
     { at: 4, text: "Neither one wins outright." },
     { at: 6, text: "Most people end up using both." },
   ],
-};
+  // ---- Course 7: using AI well -------------------------------------------
+  "prompt-lazy": [
+    { at: 0, text: "“Tell me about WW1” — three vague words, one generic answer." },
+    { at: 1, text: "Same subject, but aimed: Year 10, the causes, 150 words." },
+    { at: 2, text: "The AI mirrors the question you asked." },
+  ],
+  "prompt-four": [
+    { at: 0, text: "Context: who you are and what it is for." },
+    { at: 1, text: "Task: exactly what you want back." },
+    { at: 2, text: "Constraints: length, tone, format." },
+    { at: 3, text: "Four ingredients, one prompt, an answer you can actually use." },
+  ],
+  "confident-claim": [
+    { at: 0, text: "One of these dates is wrong." },
+    { at: 1, text: "Both were written with exactly the same confidence." },
+    { at: 2, text: "It predicts fluent text. It never checks the fact." },
+  ],
+  "hypothesis-check": [
+    { at: 0, text: "Treat the answer as a first guess, not a result." },
+    { at: 1, text: "Check the quote, check the source, check the page exists." },
+    { at: 2, text: "Two of the three hold up. Keep those, drop the third." },
+  ],
+  "message-leaves": [
+    { at: 0, text: "You press enter on your phone." },
+    { at: 1, text: "The message travels to a company’s servers." },
+    { at: 2, text: "It may be stored, and may train the next model." },
+    { at: 3, text: "So nothing you would not want out of your control." },
+  ],
+  "keep-out": [
+    { at: 0, text: "Keep out: your full name with address, your school." },
+    { at: 1, text: "Also passwords, ID numbers, and private stories about other people." },
+    { at: 2, text: "Swap in general details instead: a friend, my school." },
+  ],
+  "pilot-choice": [
+    { at: 0, text: "Autopilot: you hand over the decision and never judge the output." },
+    { at: 1, text: "Co-pilot: the AI drafts, you stay at the controls." },
+    { at: 2, text: "The difference is whether you still check it." },
+  ],
+  "disclosure": [
+    { at: 0, text: "Say which part the AI did, and how much." },
+    { at: 1, text: "That disclosure is honest: brainstorm, then wrote it myself." },
+    { at: 2, text: "Vague is worse than it sounds — it looks like hiding." },
+  ],
+  "effort-skill": [
+    { at: 0, text: "Drafting forces messy thoughts into clear logic." },
+    { at: 1, text: "Let the AI draft and you skip the hardest, most valuable part." },
+    { at: 2, text: "Researchers call it cognitive offloading." },
+  ],
+  "mit-study": [
+    { at: 0, text: "With the tool, people were 21% better at spotting fakes." },
+    { at: 1, text: "Four weeks later, working alone, they were 15.3% worse." },
+    { at: 2, text: "They had stopped practising their own skepticism." },
+  ],
+  "good-rule": [
+    { at: 0, text: "Try it yourself first, however rough." },
+    { at: 1, text: "Then ask the AI to critique your attempt." },
+    { at: 2, text: "You keep the thinking. That is the whole rule." },
+  ],
+}

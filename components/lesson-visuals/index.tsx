@@ -75,6 +75,19 @@ import {
   LocalTradeoffs,
   CloudWhen,
 } from "./local";
+import {
+  PromptLazy,
+  PromptFour,
+  ConfidentClaim,
+  HypothesisCheck,
+  MessageLeaves,
+  KeepOut,
+  PilotChoice,
+  Disclosure,
+  EffortSkill,
+  MitStudy,
+  GoodRule,
+} from "./usewell";
 
 // Register a scene here and reference its key from a card's `visual` field.
 // Scenes that show the mascot receive the learner's own `look`, so changing the
@@ -147,6 +160,18 @@ export const VISUALS: Record<string, ComponentType<{ look: Look }>> = {
   "offline-proof": OfflineProof,
   "local-tradeoffs": LocalTradeoffs,
   "cloud-when": CloudWhen,
+  // Course 7: using AI well
+  "prompt-lazy": PromptLazy,
+  "prompt-four": PromptFour,
+  "confident-claim": ConfidentClaim,
+  "hypothesis-check": HypothesisCheck,
+  "message-leaves": MessageLeaves,
+  "keep-out": KeepOut,
+  "pilot-choice": PilotChoice,
+  disclosure: Disclosure,
+  "effort-skill": EffortSkill,
+  "mit-study": MitStudy,
+  "good-rule": GoodRule,
 };
 
 export default function LessonVisual({
