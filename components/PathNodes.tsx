@@ -47,7 +47,7 @@ export default function PathNodes({ slug, lessons }: { slug: string; lessons: st
                     <span className="node-guide" aria-hidden>
                       <span className="node-guide-shadow" />
                       <span className="node-guide-body">
-                        <Mascot look={look} mood="point" size={58} lively={false} />
+                        <Mascot look={look} mood="point" size={70} lively={false} />
                       </span>
                     </span>
                   )}
