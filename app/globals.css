@@ -641,3 +641,74 @@ a.btn { display: inline-block; text-align: center; }
 .lv-lc-foot { display: flex; gap: 0.6rem; align-items: center; }
 .lv-lc-notes { flex: 1 1 170px; display: flex; flex-direction: column; gap: 0.3rem; }
 
+/* ---------- Self-narrating scenes ----------
+   Each scene is a storyboard: the diagram moves and a single line of narration
+   hands over to the next one in step with it. A learner who skips the card text
+   still gets the whole explanation, and nobody has to read a paragraph while
+   watching. One beat on screen at a time, never two. */
+.lv-story { display: flex; flex-direction: column; gap: 0.7rem; }
+
+.lv-beats {
+  display: flex; align-items: center; gap: 0.55rem;
+  padding-top: 0.6rem; border-top: 2px dashed var(--line);
+}
+.lv-beat-dots { display: flex; gap: 0.26rem; flex: 0 0 auto; }
+.lv-beat-dots i {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--green); animation: lv-fade 0.3s ease-out both;
+}
+.lv-beat-track { position: relative; flex: 1 1 auto; min-height: 3rem; display: flex; align-items: center; }
+.lv-beat {
+  position: absolute; inset: 0; margin: 0; display: flex; align-items: center;
+  font: 700 0.95rem/1.3 var(--font-display), system-ui, sans-serif;
+  opacity: 0;
+  animation-name: lv-beat; animation-timing-function: linear; animation-fill-mode: both;
+}
+.lv-beat.last { animation-name: lv-beat-end; }
+@keyframes lv-beat {
+  0% { opacity: 0; transform: translateY(9px); }
+  7% { opacity: 1; transform: none; }
+  86% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-9px); }
+}
+@keyframes lv-beat-end {
+  0% { opacity: 0; transform: translateY(9px); }
+  7% { opacity: 1; transform: none; }
+  100% { opacity: 1; transform: none; }
+}
+
+/* Turing test: a year, two identical answers, no way to tell */
+.lv-tt-head { display: flex; align-items: baseline; gap: 0.4rem; }
+.lv-tt-head b { font: 800 1.35rem/1 var(--font-display), system-ui, sans-serif; color: var(--green); }
+.lv-tt-head span { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+.lv-whotag {
+  flex: 0 0 auto; font-size: 0.64rem; font-weight: 800; text-transform: uppercase;
+  letter-spacing: 0.05em; color: var(--muted);
+}
+.lv-same { font-size: 0.7rem; font-weight: 700; color: var(--muted); text-align: center; }
+
+/* Next token: the pick, the finished sentence, and the loop */
+.lv-nt-done { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+.lv-chip.win { border-color: var(--green); color: var(--green); background: color-mix(in srgb, var(--green) 12%, var(--bg)); }
+.lv-nt-sent { font: 600 0.8rem/1.3 var(--font-display), system-ui, sans-serif; }
+.lv-nt-sent b { color: var(--green); }
+.lv-loop {
+  padding: 0.1rem 0.4rem; border: 2px dashed var(--line); border-radius: 999px;
+  font-size: 0.68rem; font-weight: 800; color: var(--muted);
+}
+
+/* Training sources now carry their size, so "massive" is visible */
+.lv-src b { display: block; font-size: 0.78rem; }
+.lv-src em { display: block; font-size: 0.64rem; font-style: normal; color: var(--muted); }
+
+/* Reduced motion: no sequencing is available, so drop the whole narration out of
+   the animation and show it as a short readable list. Everything stays legible —
+   unlike confetti, an explanation must never be simply switched off. */
+@media (prefers-reduced-motion: reduce) {
+  .lv-beats { display: block; }
+  .lv-beat-dots { display: none; }
+  .lv-beat-track { display: block; min-height: 0; }
+  .lv-beat { position: static; opacity: 1; }
+  .lv-beat + .lv-beat { margin-top: 0.35rem; }
+}
+
