@@ -67,8 +67,19 @@ a { color: inherit; text-decoration: none; }
 /* Path */
 /* The road, seen at a slight angle: the stage supplies the perspective, the list
    keeps 3D for its children, and each node is pushed to its own depth inline. */
-.path-stage { perspective: 1100px; perspective-origin: 50% 35%; margin-top: 2.5rem; }
-.path { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; margin-top: 2.5rem; transform: rotateX(9deg); transform-style: preserve-3d; }
+.path-stage { perspective: 900px; perspective-origin: 50% 28%; margin-top: 2.5rem; }
+/* The road itself, receding into the picture behind the nodes. */
+.path {
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  gap: 1.9rem; margin-top: 2.5rem;
+  transform: rotateX(17deg); transform-style: preserve-3d;
+}
+.path::before {
+  content: ""; position: absolute; left: 50%; top: -1.2rem; bottom: -1.2rem;
+  width: 6px; margin-left: -3px; border-radius: 999px;
+  background: repeating-linear-gradient(180deg, var(--line) 0 9px, transparent 9px 21px);
+  transform: translateZ(-34px);
+}
 .node { position: relative; width: 20rem; transform-style: preserve-3d; }
 .node-link { display: flex; align-items: center; gap: 1rem; }
 .dot { flex: none; width: 4.5rem; height: 4.5rem; border-radius: 50%; display: grid; place-items: center; font: 700 1.5rem var(--font-display); background: var(--green); color: var(--on-green); box-shadow: 0 6px 0 rgba(122, 251, 106, 0.35); }
@@ -188,8 +199,8 @@ a.btn { display: inline-block; text-align: center; }
   .bubble, .caret, .combo, .feedback, .lesson-text, .options .option, .node, .node-guide, .dot.next { animation: none !important; }
   .confetti { display: none; }
   /* Teaching diagrams stay fully readable, just unanimated. */
-  .lv-in, .lv-pop, .lv-stamp-in, .lv-rail::after, .lv-snow i,
-  .lv-src, .lv-bar i, .lv-ball, .lv-blank { animation: none !important; }
+  .lv-in, .lv-pop, .lv-stamp-in, .lv-rail::after, .lv-snow i, .lv-fade,
+  .lv-src, .lv-bar i, .lv-ball, .lv-blank, .lv-draw-line, .lv-tokens i { animation: none !important; }
   /* Anything a scene animates lands on its finished state, so new scenes need no
      per-class entry here. */
   .lv *, .lv *::before, .lv *::after { animation: none !important; }
@@ -814,5 +825,96 @@ a.btn { display: inline-block; text-align: center; }
   .lv-cm-fill { animation: none; }
   .lv-cm-fill.think { width: 100%; }
 }
+
+/* ---------- Map of meaning, region layout (no overlapping labels) ---------- */
+.lv-vm2 {
+  position: relative; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.5rem;
+  border: 1px solid var(--line); border-radius: 10px;
+  background: radial-gradient(circle at 25% 20%, color-mix(in srgb, var(--fg) 6%, transparent), transparent 65%), var(--bg);
+}
+.lv-zone {
+  flex: 1 1 130px; min-width: 0; display: flex; flex-direction: column; gap: 0.4rem;
+  border: 1px dashed var(--line); border-radius: 8px; padding: 0.45rem 0.5rem;
+}
+.lv-zone h4 {
+  margin: 0; font: 800 0.58rem var(--font-display), system-ui, sans-serif;
+  text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);
+}
+.lv-zrow { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.lv-word {
+  font: 700 0.66rem var(--font-display), system-ui, sans-serif;
+  padding: 0.12rem 0.36rem; border-radius: 6px;
+  background: color-mix(in srgb, var(--green) 14%, var(--bg));
+}
+.lv-word.b { background: color-mix(in srgb, #8b5cf6 18%, var(--bg)); }
+
+/* ---------- Shared pieces for courses 4-6 (effects, integrity, local) ---------- */
+.lv-split { display: flex; gap: 0.4rem; align-items: stretch; }
+.lv-split > * { flex: 1 1 0; min-width: 0; }
+.lv-box {
+  border: 2px solid var(--line); border-radius: 10px; padding: 0.45rem 0.6rem;
+  background: var(--bg); min-width: 0;
+}
+.lv-box.good { border-color: var(--green); background: color-mix(in srgb, var(--green) 8%, var(--bg)); }
+.lv-box.bad { border-color: #ff4d4f; background: color-mix(in srgb, #ff4d4f 8%, var(--bg)); }
+.lv-box b { display: block; font: 700 0.82rem var(--font-display), system-ui, sans-serif; }
+.lv-box em { display: block; font-size: 0.66rem; font-style: normal; color: var(--muted); margin-top: 0.1rem; }
+.lv-box.good em, .lv-box.bad em { color: var(--fg); }
+.lv-bar { height: 0.6rem; border-radius: 999px; background: var(--line); overflow: hidden; }
+.lv-bar > i {
+  display: block; height: 100%; border-radius: 999px; background: var(--green);
+  transform-origin: left; animation: lv-grow 0.8s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+}
+.lv-bar.warn > i { background: #f5a524; }
+.lv-bar.bad > i { background: #ff4d4f; }
+.lv-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+.lv-ok { color: var(--green); font-weight: 800; }
+.lv-no { color: #ff4d4f; font-weight: 800; }
+.lv-note { font-size: 0.68rem; line-height: 1.3; color: var(--muted); margin: 0.1rem 0 0; }
+.lv-note.strong { color: var(--fg); font-weight: 700; }
+.lv-stamp2 {
+  display: inline-flex; align-items: center; gap: 0.3rem; align-self: flex-start;
+  border: 2px dashed #ff4d4f; color: #ff4d4f; border-radius: 10px; padding: 0.2rem 0.5rem;
+  font: 800 0.68rem var(--font-display), system-ui, sans-serif;
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.lv-stamp2.green { border-color: var(--green); color: var(--green); }
+.lv-grid-dots { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px; }
+.lv-grid-dots i { aspect-ratio: 1; border-radius: 2px; background: var(--line); animation: lv-fade 0.3s ease-out both; }
+.lv-grid-dots i.lit { background: var(--green); }
+.lv-grid-dots i.warm { background: #f5a524; }
+
+/* Where your tokens go: the round trip */
+.lv-journey { display: flex; align-items: stretch; gap: 0.3rem; flex-wrap: wrap; }
+.lv-hop {
+  flex: 1 1 58px; min-width: 0; text-align: center;
+  border: 2px solid var(--line); border-radius: 9px; padding: 0.3rem 0.2rem;
+  font: 700 0.6rem var(--font-display), system-ui, sans-serif;
+}
+.lv-hop em { display: block; font-style: normal; font-size: 0.95rem; line-height: 1.2; }
+.lv-hop.far { border-color: var(--green); }
+.lv-tokens { display: flex; gap: 0.22rem; align-items: center; align-self: center; }
+.lv-tokens i {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--green);
+  animation: lv-travel 1.6s linear infinite;
+}
+.lv-tokens i:nth-child(2) { animation-delay: 0.35s; }
+.lv-tokens i:nth-child(3) { animation-delay: 0.7s; }
+.lv-tokens i:nth-child(4) { animation-delay: 1.05s; }
+@keyframes lv-travel {
+  0% { transform: translateX(0); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translateX(28px); opacity: 0; }
+}
+
+/* A drawn line (heartbeat, pipe loop) that traces itself */
+.lv-draw-line {
+  fill: none; stroke: var(--green); stroke-width: 2.4;
+  stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 0;
+  animation: lv-draw 1.2s ease-out both;
+}
+.lv-draw-line.flat { stroke: var(--muted); }
+
 
 

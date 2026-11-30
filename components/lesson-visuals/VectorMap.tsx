@@ -4,52 +4,39 @@ import Mascot from "@/components/Mascot";
 
 // Words as coordinates: two clusters drift in, and the closeness *is* the similarity.
 // No vectors are printed here — the point is the neighbourhood, not the numbers.
+//
+// Each cluster lives in its own region instead of being absolutely positioned on
+// one canvas: previously the labels and the dots could sit on top of each other,
+// which made both unreadable. Now a word can never overlap another.
 
-const DOTS = [
-  { w: "king", x: 22, y: 30 },
-  { w: "queen", x: 38, y: 20 },
-  { w: "monarch", x: 30, y: 45 },
-  { w: "crown", x: 18, y: 55 },
-  { w: "castle", x: 44, y: 48 },
-  { w: "apple", x: 76, y: 68 },
-  { w: "fruit", x: 86, y: 78 },
-  { w: "pear", x: 66, y: 80 },
-  { w: "banana", x: 78, y: 90 },
-];
+const ROYALTY = ["king", "queen", "monarch", "crown", "castle"];
+const FRUIT = ["apple", "fruit", "pear", "banana"];
 
 export default function VectorMap({ look }: { look: Look }) {
   const d = (s: number): CSSProperties => ({ animationDelay: `${s}s` });
+  const word = (w: string, i: number, tone: string) => (
+    <span key={w} className={`lv-word lv-fade${tone}`} style={d(0.3 + i * 0.12)}>
+      {w}
+    </span>
+  );
 
   return (
     <div className="lv lv-vmw">
-      <div className="lv-vm">
-        <span className="lv-vm-label" style={{ left: "6%", top: "6%" }}>
-          meaning-map
-        </span>
-        <span className="lv-vm-label near-a" style={d(1.5)}>
-          royalty
-        </span>
-        <span className="lv-vm-label near-b" style={d(1.8)}>
-          fruit
-        </span>
-
-        {DOTS.map((p, i) => (
-          <span
-            key={p.w}
-            className={`lv-vm-dot lv-fade${i > 4 ? " b" : ""}`}
-            style={{ left: `${p.x}%`, top: `${p.y}%`, animationDelay: `${0.15 + i * 0.13}s` }}
-          >
-            <i />
-            {p.w}
-          </span>
-        ))}
+      <div className="lv-vm2">
+        <div className="lv-zone">
+          <h4>royalty</h4>
+          <div className="lv-zrow">{ROYALTY.map((w, i) => word(w, i, ""))}</div>
+        </div>
+        <div className="lv-zone b">
+          <h4>fruit</h4>
+          <div className="lv-zrow">{FRUIT.map((w, i) => word(w, i, " b"))}</div>
+        </div>
       </div>
 
       <div className="lv-vmw-foot">
-        <Mascot look={look} mood="point" prop="none" size={70} />
-        <p className="lv-cap lv-in" style={d(2.2)}>
-          Each token becomes a long list of numbers — its coordinates. Words used in
-          similar ways land close together.
+        <Mascot look={look} mood="point" prop="none" size={58} />
+        <p className="lv-note lv-in" style={d(1.9)}>
+          Each token becomes a long list of numbers — its coordinates on this map.
         </p>
       </div>
     </div>

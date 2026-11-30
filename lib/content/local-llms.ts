@@ -4,8 +4,8 @@ export const lessons: Lesson[] = [
   {
     title: "AI on your own computer",
     cards: [
-      card("Cloud vs local", "Normally your tokens fly off to a data center. A local LLM runs on your own laptop or phone instead, so your messages don't need to leave your device, and it can work with no internet at all."),
-      card("Why small models matter", "The biggest models are far too large for a laptop or phone. But small language models (SLMs) are compact enough to run locally.\n\nThey're fast and handy for focused jobs like sorting text into categories, summarising notes or fixing grammar."),
+      card("Cloud vs local", "Normally your tokens fly off to a data center. A local LLM runs on your own laptop or phone instead, so your messages don't need to leave your device, and it can work with no internet at all.", "cloud-vs-local"),
+      card("Why small models matter", "The biggest models are far too large for a laptop or phone. But small language models (SLMs) are compact enough to run locally.\n\nThey're fast and handy for focused jobs like sorting text into categories, summarising notes or fixing grammar.", "small-models"),
     ],
     questions: [
       q("What's special about a local LLM?", ["It runs on your own device", "It's always smarter", "It can only speak English", "It lives in a data center"], 0, "Your device does the work, not a distant server."),
@@ -16,8 +16,8 @@ export const lessons: Lesson[] = [
   {
     title: "Reading a model name",
     cards: [
-      card("Four parts", "Model names on Hugging Face follow a pattern:\n\n[Creator] / [Model name] - [Size] - [Purpose]\n\nExample: meta-llama/Llama-3-70B-Instruct\n\nmeta-llama is the creator (Meta, the company behind Instagram and Facebook). Llama-3 is the family name. 70B is the size. Instruct is the training type."),
-      card("Instruct vs Base", "'Instruct' (or 'Chat') means the model was fine-tuned to follow human directions and chat naturally. A 'Base' model is a raw text-completer, mostly meant for developers to fine-tune.\n\nIf you want to chat, look for Instruct or Chat in the name."),
+      card("Four parts", "Model names on Hugging Face follow a pattern:\n\n[Creator] / [Model name] - [Size] - [Purpose]\n\nExample: meta-llama/Llama-3-70B-Instruct\n\nmeta-llama is the creator (Meta, the company behind Instagram and Facebook). Llama-3 is the family name. 70B is the size. Instruct is the training type.", "name-parts"),
+      card("Instruct vs Base", "'Instruct' (or 'Chat') means the model was fine-tuned to follow human directions and chat naturally. A 'Base' model is a raw text-completer, mostly meant for developers to fine-tune.\n\nIf you want to chat, look for Instruct or Chat in the name.", "instruct-vs-base"),
     ],
     questions: [
       q("In meta-llama/Llama-3-70B-Instruct, who is the creator?", ["Llama", "Instruct", "Meta", "Hugging Face"], 2, "The part before the slash is the creator."),
@@ -28,8 +28,8 @@ export const lessons: Lesson[] = [
   {
     title: "Model sizes and experts",
     cards: [
-      card("What the B means", "The 'B' stands for billions of parameters: the internal dials and connections a model uses to process data.\n\n8B to 14B: small models. Very fast and often able to run on a laptop or phone.\n\n30B to 70B: medium models. Good reasoning, but they usually need a powerful server or a high-end computer.\n\n70B and up: heavyweights with near-frontier performance, requiring serious hardware."),
-      card("Mixture of Experts", "A name like 35B-A3B means a Mixture of Experts (MoE) model. It has 35 billion parameters in total, but only about 3 billion are active for each prompt.\n\nThe result: big-model quality at small-model speed. One catch: you still need enough memory to hold all of the parameters."),
+      card("What the B means", "The 'B' stands for billions of parameters: the internal dials and connections a model uses to process data.\n\n8B to 14B: small models. Very fast and often able to run on a laptop or phone.\n\n30B to 70B: medium models. Good reasoning, but they usually need a powerful server or a high-end computer.\n\n70B and up: heavyweights with near-frontier performance, requiring serious hardware.", "param-size"),
+      card("Mixture of Experts", "A name like 35B-A3B means a Mixture of Experts (MoE) model. It has 35 billion parameters in total, but only about 3 billion are active for each prompt.\n\nThe result: big-model quality at small-model speed. One catch: you still need enough memory to hold all of the parameters.", "mixture-of-experts"),
     ],
     questions: [
       q("What does '70B' mean?", ["70 billion parameters", "70 bytes of storage", "70 bots working together", "Version 70 of the model"], 0, "B stands for billions of parameters."),
@@ -40,9 +40,9 @@ export const lessons: Lesson[] = [
   {
     title: "Install one and chat offline",
     cards: [
-      card("Easy tools", "Apps like Ollama and LM Studio let you download and chat with open models without writing code. Start with a small Instruct model.\n\nAsk a parent or teacher before installing software, and check you have enough memory (RAM) and storage."),
-      card("Making models fit", "Models can be shrunk ('quantized') to use less memory, with a small drop in quality. As a rough guide, a small 7B to 8B model often runs fine on a laptop with 16 GB of RAM."),
-      card("Try it yourself", "1. Install a local-model app.\n\n2. Download a small Instruct model.\n\n3. Turn off your Wi-Fi.\n\n4. Ask it a question. If it answers, you're running AI entirely on your own computer."),
+      card("Easy tools", "Apps like Ollama and LM Studio let you download and chat with open models without writing code. Start with a small Instruct model.\n\nAsk a parent or teacher before installing software, and check you have enough memory (RAM) and storage.", "install-tools"),
+      card("Making models fit", "Models can be shrunk ('quantized') to use less memory, with a small drop in quality. As a rough guide, a small 7B to 8B model often runs fine on a laptop with 16 GB of RAM.", "quantize"),
+      card("Try it yourself", "1. Install a local-model app.\n\n2. Download a small Instruct model.\n\n3. Turn off your Wi-Fi.\n\n4. Ask it a question. If it answers, you're running AI entirely on your own computer.", "offline-proof"),
     ],
     questions: [
       q("Which tools let you run open models on your own computer?", ["Ollama and LM Studio", "Calculator and Clock", "Photoshop only", "Maps"], 0, "They download and run models for you."),
@@ -53,8 +53,8 @@ export const lessons: Lesson[] = [
   {
     title: "Local vs cloud",
     cards: [
-      card("Why choose local", "Privacy: your messages stay on your device.\n\nCost: free to use once it's downloaded.\n\nOffline: works anywhere, even on a plane.\n\nThe trade-off: small models are less capable than the biggest cloud models, and they use your computer's memory, battery and storage."),
-      card("Why choose cloud", "The most powerful models live in data centers. You get top performance on hard tasks and nothing to install, but you need the internet, may pay by the token, and your data goes to the company.\n\nMany people use both: local for private or simple jobs, cloud for the hardest ones."),
+      card("Why choose local", "Privacy: your messages stay on your device.\n\nCost: free to use once it's downloaded.\n\nOffline: works anywhere, even on a plane.\n\nThe trade-off: small models are less capable than the biggest cloud models, and they use your computer's memory, battery and storage.", "local-tradeoffs"),
+      card("Why choose cloud", "The most powerful models live in data centers. You get top performance on hard tasks and nothing to install, but you need the internet, may pay by the token, and your data goes to the company.\n\nMany people use both: local for private or simple jobs, cloud for the hardest ones.", "cloud-when"),
     ],
     questions: [
       q("Which is a benefit of a local model?", ["It is always the smartest model you can get", "Your messages stay on your device", "It needs no storage space at all to run", "It never makes a mistake when it answers"], 1, "That privacy is the main draw."),

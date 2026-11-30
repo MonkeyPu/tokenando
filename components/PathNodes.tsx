@@ -6,9 +6,10 @@ import { loadProgress, type Status } from "@/lib/progress";
 import Mascot from "./Mascot";
 import { useAssistant } from "./AssistantProvider";
 
-// The path is a road seen in perspective rather than a flat list: each node sits
-// at its own depth, and the lesson you're up to is pulled towards you. That gives
-// the eye a clear "here, next" without a second column or an arrow.
+// The path is a winding road seen in perspective rather than a flat list. Each
+// node sits at its own depth, the lesson you're up to is pulled towards you, and
+// the road itself recedes behind the nodes, so the eye reads "here, next" without
+// needing an arrow or a second column.
 export default function PathNodes({ slug, lessons }: { slug: string; lessons: string[] }) {
   const { look } = useAssistant();
   const [progress, setProgress] = useState<Record<number, Status>>({});
@@ -29,13 +30,14 @@ export default function PathNodes({ slug, lessons }: { slug: string; lessons: st
           const active = i === focus;
           // Depth falls away from the current lesson, so finished lessons sit
           // back in the picture and the next one is unmistakable.
-          const depth = active ? 48 : Math.max(0, 26 - Math.abs(i - focus) * 11);
+          const depth = active ? 70 : Math.max(0, 30 - Math.abs(i - focus) * 12);
+          const sway = Math.round(Math.sin(i * 1.15) * 52);
           return (
             <li
               key={lesson}
               className={`node${active ? " active" : ""}`}
               style={{
-                transform: `translate3d(${Math.round(Math.sin(i * 1.3) * 34)}px, 0, ${depth}px)`,
+                transform: `translate3d(${sway}px, 0, ${depth}px) rotateY(${Math.round(-sway / 8)}deg)`,
                 animationDelay: `${i * 70}ms`,
               }}
             >
