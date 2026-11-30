@@ -27,10 +27,13 @@ const TAIL = 3; // seconds the final line would otherwise get
 export default function StoryBeats({ beats }: { beats: Beat[] }) {
   const instant = useInstantLesson();
   const reduce = useReducedMotion();
-  const [index, setIndex] = useState(0);
+  // A revisited card opens on its takeaway line, but the arrows and dots still
+  // work: the learner can step back through the whole narration at their own
+  // pace. Seeing a card once must never lock its lines away.
+  const [index, setIndex] = useState(() => (instant ? beats.length - 1 : 0));
   // Auto-advance until the learner takes over. Stepping back or forward hands
   // control over for good — from then on nothing moves under their eyes.
-  const [auto, setAuto] = useState(true);
+  const [auto, setAuto] = useState(() => !instant);
 
   const last = beats.length - 1;
 
@@ -53,17 +56,6 @@ export default function StoryBeats({ beats }: { beats: Beat[] }) {
     setAuto(false);
     setIndex(Math.min(last, Math.max(0, n)));
   };
-
-  // Revisited card: the diagram is already finished, so show only the takeaway.
-  if (instant) {
-    return (
-      <div className="lv-beats">
-        <div className="lv-beat-track">
-          <p className="lv-beat-now">{beats[last].text}</p>
-        </div>
-      </div>
-    );
-  }
 
   // No sequencing is possible without motion (and stepping through lines by hand
   // is worse than just showing them), so the narration becomes a short list.

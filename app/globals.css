@@ -65,24 +65,20 @@ a { color: inherit; text-decoration: none; }
 .card small { margin-top: auto; padding-top: 0.75rem; font-weight: 700; }
 
 /* Path */
-/* The road, seen at a slight angle: the stage supplies the perspective, the list
-   keeps 3D for its children, and each node is pushed to its own depth inline. */
-.path-stage { perspective: 900px; perspective-origin: 50% 28%; margin-top: 2.5rem; }
-/* The road itself, receding into the picture behind the nodes. */
+/* A plain column of nodes. No road, no perspective on the list: the only 3D cue
+   is the lesson disc itself, which is tilted like a small platform so the guide
+   can stand on it. */
+.path-stage { perspective: 760px; perspective-origin: 50% 42%; margin-top: 2.5rem; }
 .path {
   position: relative; display: flex; flex-direction: column; align-items: center;
-  gap: 1.9rem; margin-top: 2.5rem;
-  transform: rotateX(17deg); transform-style: preserve-3d;
+  gap: 2.3rem; margin-top: 2.5rem;
 }
-.path::before {
-  content: ""; position: absolute; left: 50%; top: -1.2rem; bottom: -1.2rem;
-  width: 6px; margin-left: -3px; border-radius: 999px;
-  background: repeating-linear-gradient(180deg, var(--line) 0 9px, transparent 9px 21px);
-  transform: translateZ(-34px);
-}
-.node { position: relative; width: 20rem; transform-style: preserve-3d; }
+.node { position: relative; width: 20rem; }
 .node-link { display: flex; align-items: center; gap: 1rem; }
-.dot { flex: none; width: 4.5rem; height: 4.5rem; border-radius: 50%; display: grid; place-items: center; font: 700 1.5rem var(--font-display); background: var(--green); color: var(--on-green); box-shadow: 0 6px 0 rgba(122, 251, 106, 0.35); }
+/* The platform. The wrapper stays square so the tilted disc has room to be a
+   disc; the tilt itself lives on `.dot`. */
+.node-disc { position: relative; display: block; flex: none; width: 4.5rem; height: 4.5rem; }
+.dot { width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center; font: 700 1.5rem var(--font-display); background: var(--green); color: var(--on-green); box-shadow: 0 6px 0 rgba(122, 251, 106, 0.35); transform: rotateX(20deg); }
 .node-label { font-weight: 700; }
 .node-label span { display: block; font-weight: 400; color: var(--muted); font-size: 0.9rem; }
 
@@ -196,7 +192,7 @@ a.btn { display: inline-block; text-align: center; }
 
 @media (prefers-reduced-motion: reduce) {
   .mascot-pop, .mascot-pop *, .confetti span { animation: none !important; }
-  .bubble, .caret, .combo, .feedback, .lesson-text, .options .option, .node, .node-guide, .dot.next { animation: none !important; }
+  .bubble, .caret, .combo, .feedback, .lesson-text, .options .option, .node, .node-guide, .node-guide-body, .dot.next { animation: none !important; }
   .confetti { display: none; }
   /* Teaching diagrams stay fully readable, just unanimated. */
   .lv-in, .lv-pop, .lv-stamp-in, .lv-rail::after, .lv-snow i, .lv-fade,
@@ -412,21 +408,24 @@ a.btn { display: inline-block; text-align: center; }
 /* A correct answer bursts the confetti once */
 .confetti.once span { animation-iteration-count: 1; animation-fill-mode: forwards; }
 
-/* Path: nodes fade in, the guide mascot waits by the next lesson */
+/* Path: nodes fade in, and the guide stands on the disc you're up to. */
 .node { animation: path-in 0.45s ease-out backwards; }
 @keyframes path-in { from { opacity: 0; } to { opacity: 1; } }
-/* The guide now rides on the lesson you're up to instead of standing beside it,
-   so the mascot belongs to the node rather than to the page. */
-.node-guide { position: absolute; right: -0.4rem; top: -1.15rem; pointer-events: none; animation: guide-bob 2.6s ease-in-out infinite; }
-@keyframes guide-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-.node.active .dot { transform: scale(1.06); }
+/* Feet on the platform edge, body upright — deliberately outside the disc's tilt,
+   so the mascot reads as standing on it rather than painted onto it. The shadow
+   stays put while the body bobs; that counter-motion is what sells "standing". */
+.node-guide { position: absolute; left: 50%; bottom: calc(100% - 0.5rem); transform: translateX(-50%); pointer-events: none; }
+.node-guide-body { display: block; animation: guide-bob 2.6s ease-in-out infinite; }
+.node-guide-shadow { position: absolute; left: 50%; bottom: 0.1rem; width: 2rem; height: 0.45rem; margin-left: -1rem; border-radius: 50%; background: rgba(0, 0, 0, 0.3); filter: blur(1px); }
+@keyframes guide-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.node.active .dot { transform: rotateX(20deg) scale(1.06); }
 .dot { transition: transform 0.3s ease; }
 
 .dot.next { animation: dot-pulse 1.8s ease-in-out infinite; }
 @keyframes dot-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(122, 251, 106, 0.55); } 50% { box-shadow: 0 0 0 10px rgba(122, 251, 106, 0); } }
 
 @media (max-width: 800px) {
-  .node-guide { right: 0; }
+  .node { width: 100%; max-width: 20rem; }
 }
 
 /* ---------- Lesson teaching visuals ---------- */
