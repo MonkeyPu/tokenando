@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import type { Look } from "@/lib/assistant";
+import { InstantLesson } from "./context";
 import TuringTest from "./TuringTest";
 import HistoryTimeline from "./HistoryTimeline";
 import NextToken from "./NextToken";
@@ -53,8 +54,10 @@ export default function LessonVisual({
   const Scene = VISUALS[id];
   if (!Scene) return null;
   return (
-    <figure className={instant ? "lv-wrap lv-instant" : "lv-wrap"} aria-hidden="true">
-      <Scene key={id} look={look} />
-    </figure>
+    <InstantLesson.Provider value={instant}>
+      <figure className={instant ? "lv-wrap lv-instant" : "lv-wrap"} aria-hidden="true">
+        <Scene key={id} look={look} />
+      </figure>
+    </InstantLesson.Provider>
   );
 }

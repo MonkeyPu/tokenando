@@ -652,30 +652,39 @@ a.btn { display: inline-block; text-align: center; }
   display: flex; align-items: center; gap: 0.55rem;
   padding-top: 0.6rem; border-top: 2px dashed var(--line);
 }
-.lv-beat-dots { display: flex; gap: 0.26rem; flex: 0 0 auto; }
-.lv-beat-dots i {
-  width: 6px; height: 6px; border-radius: 50%;
-  background: var(--green); animation: lv-fade 0.3s ease-out both;
+.lv-beat-dots { display: flex; align-items: center; gap: 0.34rem; flex: 0 0 auto; }
+.lv-beat-dot {
+  width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%;
+  background: color-mix(in srgb, var(--line) 80%, var(--bg));
+  cursor: pointer; transition: background 0.2s ease, transform 0.2s ease;
 }
-.lv-beat-track { position: relative; flex: 1 1 auto; min-height: 3rem; display: flex; align-items: center; }
-.lv-beat {
-  position: absolute; inset: 0; margin: 0; display: flex; align-items: center;
+.lv-beat-dot.done { background: color-mix(in srgb, var(--green) 45%, var(--line)); }
+.lv-beat-dot.on { background: var(--green); transform: scale(1.5); }
+.lv-beat-track { position: relative; flex: 1 1 auto; min-height: 3.2rem; display: flex; align-items: center; }
+.lv-beat-now {
+  margin: 0;
   font: 700 0.95rem/1.3 var(--font-display), system-ui, sans-serif;
-  opacity: 0;
-  animation-name: lv-beat; animation-timing-function: linear; animation-fill-mode: both;
+  animation: lv-beat-in 0.4s ease-out both;
 }
-.lv-beat.last { animation-name: lv-beat-end; }
-@keyframes lv-beat {
-  0% { opacity: 0; transform: translateY(9px); }
-  7% { opacity: 1; transform: none; }
-  86% { opacity: 1; transform: none; }
-  100% { opacity: 0; transform: translateY(-9px); }
+@keyframes lv-beat-in {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: none; }
 }
-@keyframes lv-beat-end {
-  0% { opacity: 0; transform: translateY(9px); }
-  7% { opacity: 1; transform: none; }
-  100% { opacity: 1; transform: none; }
+.lv-beat-ctl { display: flex; gap: 0.3rem; flex: 0 0 auto; }
+.lv-beat-btn {
+  width: 30px; height: 30px; padding: 0; display: grid; place-items: center;
+  border: 2px solid var(--line); border-radius: 50%; background: var(--bg);
+  font: 800 1rem/1 var(--font-display), system-ui, sans-serif; color: inherit;
+  cursor: pointer; transition: border-color 0.2s ease, color 0.2s ease;
 }
+.lv-beat-btn:hover:not(:disabled) { border-color: var(--green); color: var(--green); }
+.lv-beat-btn:disabled { opacity: 0.3; cursor: default; }
+
+/* No sequencing without motion: the beats render as a short readable list. */
+.lv-beats-plain { display: block; }
+.lv-beats-plain .lv-beat-track { display: block; min-height: 0; }
+.lv-beat-line { margin: 0; font: 700 0.92rem/1.35 var(--font-display), system-ui, sans-serif; }
+.lv-beat-line + .lv-beat-line { margin-top: 0.4rem; }
 
 /* Turing test: a year, two identical answers, no way to tell */
 .lv-tt-head { display: flex; align-items: baseline; gap: 0.4rem; }
@@ -706,9 +715,8 @@ a.btn { display: inline-block; text-align: center; }
    unlike confetti, an explanation must never be simply switched off. */
 @media (prefers-reduced-motion: reduce) {
   .lv-beats { display: block; }
-  .lv-beat-dots { display: none; }
+  .lv-beat-dots, .lv-beat-ctl { display: none; }
   .lv-beat-track { display: block; min-height: 0; }
-  .lv-beat { position: static; opacity: 1; }
-  .lv-beat + .lv-beat { margin-top: 0.35rem; }
+  .lv-beat-now { animation: none; }
 }
 
