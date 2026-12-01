@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
-import { Fredoka, Nunito } from "next/font/google";
+import { Fredoka, Inter, Nunito } from "next/font/google";
 import "./globals.css";
 import ThemeToggle from "@/components/ThemeToggle";
 import PointerGlow from "@/components/PointerGlow";
+import Wordmark from "@/components/Wordmark";
 
 const display = Fredoka({ subsets: ["latin"], variable: "--font-display" });
 const body = Nunito({ subsets: ["latin"], variable: "--font-body" });
+// The parent company's face (tokenando.ai loads Inter). Used for the
+// "Tokenando" half of the wordmark only — "junior" stays in Fredoka.
+const brand = Inter({ subsets: ["latin"], variable: "--font-brand" });
 
 export const metadata: Metadata = {
   title: "Tokenando Junior",
@@ -17,10 +21,11 @@ const themeScript = `try{document.documentElement.dataset.theme=localStorage.get
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${body.variable} ${brand.variable}`} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body>
         <PointerGlow />
+        <Wordmark />
         <ThemeToggle />
         {children}
       </body>

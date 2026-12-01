@@ -40,7 +40,9 @@ export default function PointerGlow() {
     };
 
     const onMove = (event: PointerEvent) => {
-      const target = (event.target as Element | null)?.closest?.(".btn") as HTMLElement | null;
+      // `.btn` for real buttons; anything marked `data-glow` (the course cards)
+      // opts into the same treatment.
+      const target = (event.target as Element | null)?.closest?.(".btn, [data-glow]") as HTMLElement | null;
 
       if (target !== el) {
         clear();
