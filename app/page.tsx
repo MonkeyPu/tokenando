@@ -1,17 +1,21 @@
 import Link from "next/link";
 import { courses } from "@/lib/courses";
+import { lessons as tokenLessons } from "@/lib/content/tokens";
 import Reveal from "@/components/Reveal";
+import NextTokenGame from "@/components/NextTokenGame";
+import TryQuestion from "@/components/TryQuestion";
 
 /**
- * The front page: sell the product, then let people sign in.
+ * The front page: sell the product, show the shop window, then let people in.
  *
- * Deliberately closer to Brilliant than to a kids' game site — a clear promise,
- * proof, and two doors ("learner" / "parent or teacher") — while keeping the
- * app's own black-and-green look, Sora headings and the token motif. Children
- * should find it interesting; an adult should be able to learn from it without
- * feeling talked down to.
+ * Numbered like a real syllabus — 01…09 for courses, 1.1…1.5 for lessons — so a
+ * visitor can see the whole path at a glance and jump into the part they care
+ * about. Every card is a door: a playable demo, a real question, an expandable
+ * lesson list, a course start button.
  */
+const pad = (n: number) => String(n).padStart(2, "0");
 const lessonCount = courses.reduce((n, c) => n + c.lessons.length, 0);
+const firstQuestion = tokenLessons[0].questions[0];
 
 /* ---------- little lesson previews for the deck ---------- */
 
@@ -95,11 +99,11 @@ function VisualVector() {
 }
 
 const deck = [
-  { tag: "Lesson 2", title: "Predict the next token", Visual: VisualNextToken },
-  { tag: "Lesson 4", title: "Split a word in two", Visual: VisualSplit },
-  { tag: "Lesson 6", title: "Fill the context window", Visual: VisualWindow },
-  { tag: "Lesson 9", title: "Catch a hallucination", Visual: VisualHallucination },
-  { tag: "Lesson 12", title: "Map meaning", Visual: VisualVector },
+  { n: "2.1", title: "Predict the next token", Visual: VisualNextToken },
+  { n: "2.0", title: "Split a word in two", Visual: VisualSplit },
+  { n: "2.3", title: "Fill the context window", Visual: VisualWindow },
+  { n: "3.2", title: "Catch a hallucination", Visual: VisualHallucination },
+  { n: "2.2", title: "Map meaning", Visual: VisualVector },
 ];
 
 const steps = [
@@ -107,16 +111,22 @@ const steps = [
     n: "01",
     title: "Try it, don't read about it",
     body: "Every lesson is something you do: guess the model's next word, drag a sentence into its memory, catch it inventing a source. Then you see what it really did.",
+    href: "#try",
+    cta: "Play the demo",
   },
   {
     n: "02",
     title: "See the machinery",
     body: "Tokens, vectors, attention, temperature — each idea gets a small diagram you can poke at. No screenshots, no hand-waving, no coding.",
+    href: "#courses",
+    cta: "Browse the lessons",
   },
   {
     n: "03",
     title: "Leave with a habit",
     body: "You finish able to ask better questions, check an answer before you trust it, and notice the moment a model starts making things up.",
+    href: "#parents",
+    cta: "Why it's safe",
   },
 ];
 
@@ -125,10 +135,8 @@ export default function Landing() {
     <main className="lp">
       <Reveal />
 
-      {/* Floating nav. The wordmark is the global one (top-left); this pill
-          carries the section links so the hero can stay centred. */}
       <nav className="lp-nav" aria-label="Site">
-        <Link href="#how">How it works</Link>
+        <Link href="#try">Try it</Link>
         <Link href="#courses">Courses</Link>
         <Link href="#parents">For parents</Link>
         <Link href="/login" className="lp-nav-cta">Sign in</Link>
@@ -148,19 +156,43 @@ export default function Landing() {
         </p>
         <div className="lp-actions" data-reveal style={{ ["--d" as string]: "180ms" }}>
           <Link href="/login" className="btn">I&rsquo;m a learner</Link>
-          <Link href="#parents" className="btn ghost">I&rsquo;m a parent or teacher</Link>
+          <Link href="#try" className="btn ghost">Try a lesson first</Link>
+          <Link href="#parents" className="btn ghost">I&rsquo;m a parent</Link>
         </div>
-        <ul className="lp-meta" data-reveal style={{ ["--d" as string]: "240ms" }}>
-          <li>Free to start</li>
-          <li>No ads, ever</li>
-          <li>Laptop or phone</li>
-        </ul>
+
+        {/* The syllabus as a clickable rail: the whole course list, numbered,
+            before a single scroll. */}
+        <nav className="lp-rail" aria-label="Jump to a course" data-reveal style={{ ["--d" as string]: "240ms" }}>
+          {courses.map((c, i) => (
+            <a key={c.slug} href={`#course-${c.slug}`} className="lp-rail-item">
+              <span className="lp-rail-n">{pad(i + 1)}</span>
+              {c.title}
+              <span className="lp-rail-count">{c.lessons.length || "new"}</span>
+            </a>
+          ))}
+        </nav>
       </section>
 
-      <div className="lp-deck" data-reveal style={{ ["--d" as string]: "300ms" }}>
+      {/* Two things you can touch, before any sign-up. */}
+      <section id="try" className="lp-try" aria-label="Try it">
+        <header className="lp-head lp-head-center" data-reveal>
+          <p className="lp-eyebrow">Try it now</p>
+          <h2>Two minutes, no account.</h2>
+          <p className="lp-sub">
+            The left one is the core idea of the whole course. The right one is a question
+            lifted out of lesson 2.1.
+          </p>
+        </header>
+        <div className="lp-try-grid">
+          <div data-reveal><NextTokenGame /></div>
+          <div data-reveal style={{ ["--d" as string]: "80ms" }}><TryQuestion question={firstQuestion} /></div>
+        </div>
+      </section>
+
+      <div className="lp-deck" data-reveal style={{ ["--d" as string]: "120ms" }}>
         {deck.map((card, i) => (
           <article className="lp-card" key={card.title} style={{ ["--i" as string]: i }}>
-            <span className="lp-card-tag">{card.tag}</span>
+            <span className="lp-card-tag">Lesson {card.n}</span>
             <div className="lp-visual">
               <card.Visual />
             </div>
@@ -172,8 +204,8 @@ export default function Landing() {
       <section className="lp-proof" aria-label="What is inside">
         <div data-reveal><b>{courses.length}</b><span>courses</span></div>
         <div data-reveal style={{ ["--d" as string]: "70ms" }}><b>{lessonCount}</b><span>lessons</span></div>
-        <div data-reveal style={{ ["--d" as string]: "140ms" }}><b>0</b><span>lines of code</span></div>
-        <div data-reveal style={{ ["--d" as string]: "210ms" }}><b>~10</b><span>minutes a day</span></div>
+        <div data-reveal style={{ ["--d" as string]: "140ms" }}><b>{lessonCount * 3}</b><span>questions</span></div>
+        <div data-reveal style={{ ["--d" as string]: "210ms" }}><b>0</b><span>lines of code</span></div>
       </section>
 
       <section id="how" className="lp-section">
@@ -187,6 +219,7 @@ export default function Landing() {
               <span className="lp-step-n">{s.n}</span>
               <h3>{s.title}</h3>
               <p>{s.body}</p>
+              <a className="lp-step-link" href={s.href}>{s.cta} →</a>
             </article>
           ))}
         </div>
@@ -194,29 +227,56 @@ export default function Landing() {
 
       <section id="courses" className="lp-section">
         <header className="lp-head" data-reveal>
-          <p className="lp-eyebrow">The curriculum</p>
+          <p className="lp-eyebrow">The curriculum · {pad(courses.length)} courses</p>
           <h2>One idea at a time, in the right order.</h2>
           <p className="lp-sub">
-            Start at the beginning — what a model is — and work up to choosing the right
-            tool and using it honestly.
+            Course 01 is the ground floor; 09 is the last. Open any card to read its lesson
+            list — every lesson is a card you can read and a question you can answer.
           </p>
         </header>
+
         <div className="lp-courses">
           {courses.map((c, i) => (
-            <Link
-              href="/login"
+            <article
+              id={`course-${c.slug}`}
               className="lp-course"
               key={c.slug}
               data-reveal
               style={{ ["--d" as string]: `${Math.min(i, 8) * 45}ms` }}
             >
+              <div className="lp-course-top">
+                <span className="lp-course-n">{pad(i + 1)}</span>
+                <span className="lp-course-tag">
+                  {c.lessons.length ? `${c.lessons.length} lessons` : "coming soon"}
+                </span>
+              </div>
               <h3>{c.title}</h3>
               <p>{c.blurb}</p>
-              <span className="lp-course-meta">
-                {c.lessons.length} lesson{c.lessons.length === 1 ? "" : "s"}
-                <span className="lp-course-go" aria-hidden>→</span>
-              </span>
-            </Link>
+
+              {c.lessons.length > 0 ? (
+                <details className="lp-lessons">
+                  <summary>
+                    <span>Lesson list</span>
+                    <span className="lp-lessons-count">{String(c.lessons.length).padStart(2, "0")}</span>
+                  </summary>
+                  <ol className="lp-lesson-list">
+                    {c.lessons.map((l, j) => (
+                      <li key={l.title}>
+                        <span className="lp-lesson-n">{i + 1}.{j + 1}</span>
+                        {l.title}
+                        <span className="lp-lesson-parts">{l.cards.length} cards · {l.questions.length} Q</span>
+                      </li>
+                    ))}
+                  </ol>
+                </details>
+              ) : (
+                <p className="lp-soon">Being written now.</p>
+              )}
+
+              <Link href="/login" className="lp-course-go">
+                {c.lessons.length ? `Start course ${pad(i + 1)}` : "Preview"} <span aria-hidden>→</span>
+              </Link>
+            </article>
           ))}
         </div>
       </section>
@@ -227,10 +287,10 @@ export default function Landing() {
           <h2>Serious about the subject, careful with the child.</h2>
           <p className="lp-sub">
             Tokenando Junior is built to sit next to a first AI unit at school: vocabulary
-            first, tools second, sources on every page. A ten-year-old can follow it, and
-            so can the adult helping them.
+            first, tools second, sources on every page. A ten-year-old can follow it, and so
+            can the adult helping them.
           </p>
-          <Link href="/login" className="btn">Look inside the first course</Link>
+          <Link href="/login" className="btn">Look inside course 01</Link>
         </div>
         <ul className="lp-parents-list">
           <li>
@@ -254,10 +314,10 @@ export default function Landing() {
 
       <section className="lp-final" data-reveal>
         <h2>Start with ten minutes.</h2>
-        <p className="lp-sub">No card, no download. The first lesson takes about as long as a bus ride.</p>
+        <p className="lp-sub">No card, no download. Course 01, lesson 1.1 takes about as long as a bus ride.</p>
         <div className="lp-actions">
           <Link href="/login" className="btn">Create an account</Link>
-          <Link href="/login" className="btn ghost">I already have one</Link>
+          <Link href="#courses" className="btn ghost">See all {pad(courses.length)} courses</Link>
         </div>
       </section>
 
