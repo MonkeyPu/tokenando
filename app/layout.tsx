@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { Fredoka, Inter, Nunito } from "next/font/google";
+import { Inter, Sora } from "next/font/google";
 import "./globals.css";
 import ThemeToggle from "@/components/ThemeToggle";
 import PointerGlow from "@/components/PointerGlow";
 import Wordmark from "@/components/Wordmark";
 
-const display = Fredoka({ subsets: ["latin"], variable: "--font-display" });
-const body = Nunito({ subsets: ["latin"], variable: "--font-body" });
-// The parent company's face (tokenando.ai loads Inter). Used for the
-// "Tokenando" half of the wordmark only — "junior" stays in Fredoka.
+// Display: Sora — geometric, crisp, reads as a software product rather than a
+// toy. Body: Inter, the same face the parent site (tokenando.ai) uses, so text
+// and the wordmark share a skeleton.
+const display = Sora({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-display" });
+const body = Inter({ subsets: ["latin"], variable: "--font-body" });
 const brand = Inter({ subsets: ["latin"], variable: "--font-brand" });
 
 export const metadata: Metadata = {

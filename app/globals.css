@@ -18,7 +18,9 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--fg); }
 body { font-family: var(--font-body), system-ui, sans-serif; line-height: 1.5; }
-h1, h2, h3 { font-family: var(--font-display), system-ui, sans-serif; line-height: 1.1; margin: 0; }
+/* Sora is geometric: at display sizes it needs negative tracking to read as a
+   product headline instead of loose lettering. */
+h1, h2, h3 { font-family: var(--font-display), system-ui, sans-serif; line-height: 1.1; letter-spacing: -0.025em; margin: 0; }
 a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 
@@ -98,12 +100,12 @@ a { color: inherit; text-decoration: none; }
 /* Login */
 .login { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; }
 .login-hero { padding: 4rem; display: flex; flex-direction: column; justify-content: center; gap: 2rem; background: var(--surface); }
-.wordmark { font: 700 1.3rem var(--font-display); }
+.wordmark { font: 600 1.25rem var(--font-display), system-ui, sans-serif; letter-spacing: -0.03em; }
 .wordmark b { color: var(--green); font-weight: 700; }
 :root[data-theme="light"] .wordmark b { color: var(--fg); background: var(--green); padding: 0 0.3rem; border-radius: 6px; }
-.login-hero h1 { font-size: clamp(2.2rem, 4.5vw, 3.6rem); max-width: 12ch; }
+.login-hero h1 { font-size: clamp(2.2rem, 4.5vw, 3.6rem); font-weight: 600; letter-spacing: -0.035em; max-width: 12ch; }
 .tokens { display: flex; flex-wrap: wrap; gap: 0.5rem; max-width: 30rem; }
-.token { font: 600 1.4rem var(--font-display); padding: 0.35rem 0.8rem; border: 2px solid var(--green); border-radius: 12px; }
+.token { font: 500 1.3rem var(--font-display), system-ui, sans-serif; letter-spacing: -0.01em; padding: 0.3rem 0.75rem; border: 1.5px solid var(--green); border-radius: 10px; }
 .token.hot { background: var(--green); color: var(--on-green); }
 .caption { color: var(--muted); max-width: 30rem; margin: 0; }
 .login-form { padding: 4rem; display: flex; flex-direction: column; justify-content: center; gap: 1rem; max-width: 30rem; width: 100%; margin: 0 auto; }
