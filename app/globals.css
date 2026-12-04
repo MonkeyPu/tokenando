@@ -36,7 +36,7 @@ a { color: inherit; text-decoration: none; }
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  font: 700 1rem var(--font-display), system-ui, sans-serif;
+  font: 600 0.92rem var(--font-display), system-ui, sans-serif;
   border: 2px solid var(--green); background: var(--green); color: var(--on-green);
   padding: 0.75rem 1.4rem; border-radius: 999px; cursor: pointer;
   /* The shading is bevelled: a light top edge and a darker bottom edge, so the
@@ -101,18 +101,41 @@ a { color: inherit; text-decoration: none; }
 .login { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; }
 .login-hero { padding: 4rem; display: flex; flex-direction: column; justify-content: center; gap: 2rem; background: var(--surface); }
 .wordmark { font: 600 1.25rem var(--font-display), system-ui, sans-serif; letter-spacing: -0.03em; }
-.wordmark b { color: var(--green); font-weight: 700; }
+.wordmark b { color: var(--green); font-weight: 600; }
 :root[data-theme="light"] .wordmark b { color: var(--fg); background: var(--green); padding: 0 0.3rem; border-radius: 6px; }
 .login-hero h1 { font-size: clamp(2.2rem, 4.5vw, 3.6rem); font-weight: 600; letter-spacing: -0.035em; max-width: 12ch; }
 .tokens { display: flex; flex-wrap: wrap; gap: 0.5rem; max-width: 30rem; }
-.token { font: 500 1.3rem var(--font-display), system-ui, sans-serif; letter-spacing: -0.01em; padding: 0.3rem 0.75rem; border: 1.5px solid var(--green); border-radius: 10px; }
+.token { font: 500 1.1rem var(--font-display), system-ui, sans-serif; letter-spacing: -0.01em; padding: 0.25rem 0.65rem; border: 1.5px solid var(--green); border-radius: 9px; }
 .token.hot { background: var(--green); color: var(--on-green); }
-.caption { color: var(--muted); max-width: 30rem; margin: 0; }
+.caption { color: var(--muted); max-width: 30rem; margin: 0; font-size: 0.92rem; line-height: 1.55; }
 .login-form { padding: 4rem; display: flex; flex-direction: column; justify-content: center; gap: 1rem; max-width: 30rem; width: 100%; margin: 0 auto; }
-.login-form h2 { font-size: 2rem; }
-.field { display: flex; flex-direction: column; gap: 0.3rem; font-weight: 600; }
-.field input { font: inherit; padding: 0.8rem 1rem; border-radius: 12px; border: 2px solid var(--line); background: var(--bg); color: var(--fg); }
+.login-form h2 { font-size: 1.55rem; font-weight: 600; letter-spacing: -0.02em; }
+/* Labels are quiet: small, medium weight, muted. The weight that matters is in
+   the input value, so the form reads as fields rather than a wall of bold. */
+.field { display: flex; flex-direction: column; gap: 0.25rem; font: 500 0.8rem var(--font-body), system-ui, sans-serif; letter-spacing: 0.01em; color: var(--muted); }
+.field input { font: 400 0.95rem/1.4 var(--font-body), system-ui, sans-serif; color: var(--fg); padding: 0.7rem 0.9rem; border-radius: 10px; border: 1.5px solid var(--line); background: var(--bg); }
 .field input:focus { border-color: var(--green); outline: none; }
+/* A field that fails a check goes red — border, tint and label together, so the
+   colour is not the only signal. */
+.field.invalid input { border-color: #ff4d4f; background: color-mix(in srgb, #ff4d4f 8%, var(--bg)); }
+.field.invalid input:focus { border-color: #ff4d4f; }
+.field.invalid { color: #ff8080; }
+:root[data-theme="light"] .field.invalid { color: #c02b2b; }
+.field-error { font: 500 0.74rem var(--font-body), system-ui, sans-serif; color: #ff8080; }
+:root[data-theme="light"] .field-error { color: #c02b2b; }
+.login .hint, .form-row .hint, .field .hint { font: 500 0.74rem/1.4 var(--font-body), system-ui, sans-serif; color: var(--muted); }
+.field.invalid .hint { color: #ff8080; }
+:root[data-theme="light"] .field.invalid .hint { color: #c02b2b; }
+/* "optional" is a small word under the label, not a badge: a box around it reads
+   as a tag you have to understand. (Named opt-note so it cannot collide with the
+   profile page's .opt radio buttons.) */
+.opt-note {
+  margin-top: -0.15rem;
+  font: 500 0.66rem var(--font-body), system-ui, sans-serif;
+  letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted);
+}
+.form-row { display: grid; grid-template-columns: 1fr 1.2fr; gap: 0.8rem; }
+@media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } }
 .error { color: #ff6b6b; margin: 0; }
 .notice { color: var(--green); margin: 0; }
 :root[data-theme="light"] .notice { color: #1a7a0d; }
@@ -390,7 +413,7 @@ a.btn { display: inline-block; text-align: center; }
 .lv-instant .lv-rail::after, .lv-instant .lv-snow i { animation: none !important; }
 
 /* Forms, panels and option cards */
-.field textarea { font: inherit; padding: 0.8rem 1rem; border-radius: 12px; border: 2px solid var(--line); background: var(--bg); color: var(--fg); resize: vertical; }
+.field textarea { font: 400 0.95rem/1.45 var(--font-body), system-ui, sans-serif; color: var(--fg); padding: 0.7rem 0.9rem; border-radius: 10px; border: 1.5px solid var(--line); background: var(--bg); resize: vertical; }
 .field textarea:focus { border-color: var(--green); outline: none; }
 .hint { color: var(--muted); font-weight: 400; font-size: 0.9rem; }
 .panel { display: flex; flex-direction: column; gap: 1rem; padding: 1.5rem; border: 2px solid var(--line); border-radius: var(--radius); background: var(--surface); }
@@ -1538,3 +1561,71 @@ a.btn { display: inline-block; text-align: center; }
   .lp-try-track i { transition: none; }
   .lp-rail-item:hover, .lp-step-link:hover, .try-opt:hover, .try-answer:hover { translate: none; }
 }
+
+/* ---- Date of birth: typed DD/MM/YYYY, or picked from a small calendar ---- */
+.dob { position: relative; display: flex; align-items: center; }
+.dob input { flex: 1; width: 100%; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+.dob-btn {
+  position: absolute; right: 0.45rem; display: grid; place-items: center;
+  width: 1.9rem; height: 1.9rem; border: 0; border-radius: 8px;
+  background: transparent; color: var(--muted); cursor: pointer;
+  transition: color 0.16s ease, background-color 0.16s ease;
+}
+.dob-btn:hover { color: var(--fg); background: var(--line); }
+.dob-pop {
+  position: absolute; top: calc(100% + 0.4rem); left: 0; z-index: 20; width: 15.2rem;
+  padding: 0.65rem; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--surface); box-shadow: 0 20px 44px -24px rgba(0, 0, 0, 0.95);
+  animation: dob-in 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes dob-in { from { opacity: 0; transform: translateY(-4px) } to { opacity: 1; transform: none } }
+.dob-head { display: flex; align-items: center; gap: 0.15rem; margin-bottom: 0.45rem; }
+.dob-title {
+  flex: 1; text-align: center; font: 600 0.76rem var(--font-display), system-ui, sans-serif;
+  letter-spacing: -0.01em; white-space: nowrap;
+}
+.dob-nav {
+  flex: none; display: grid; place-items: center; width: 1.45rem; height: 1.45rem;
+  border: 1px solid var(--line); border-radius: 7px; background: var(--bg);
+  color: var(--fg); cursor: pointer; font-size: 0.66rem; line-height: 1;
+  transition: border-color 0.16s ease, opacity 0.16s ease;
+}
+.dob-nav:hover:not(:disabled) { border-color: var(--green); }
+.dob-nav:disabled { opacity: 0.3; cursor: default; }
+.dob-week, .dob-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.dob-week { margin-bottom: 0.2rem; }
+.dob-week span {
+  text-align: center; font: 600 0.58rem var(--font-body), system-ui, sans-serif;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
+}
+.dob-day {
+  aspect-ratio: 1; display: grid; place-items: center; border: 0; border-radius: 7px;
+  background: transparent; color: var(--fg); cursor: pointer;
+  font: 500 0.72rem var(--font-body), system-ui, sans-serif; font-variant-numeric: tabular-nums;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+.dob-day:hover:not(:disabled) { background: var(--line); }
+.dob-day.pad { color: var(--muted); opacity: 0.5; }
+.dob-day.today { box-shadow: inset 0 0 0 1px var(--green); }
+.dob-day.sel { background: var(--green); color: var(--on-green); font-weight: 600; }
+.dob-day:disabled { opacity: 0.22; cursor: default; }
+@media (prefers-reduced-motion: reduce) { .dob-pop { animation: none; } }
+
+/* ---- Phone: country picker + number, validated by that country's rules ---- */
+.phone { display: grid; grid-template-columns: 7.4rem 1fr; gap: 0.4rem; }
+.phone-country {
+  font: 500 0.76rem var(--font-body), system-ui, sans-serif; color: var(--fg);
+  padding: 0.7rem 0.4rem; border-radius: 10px; border: 1.5px solid var(--line);
+  background: var(--bg); cursor: pointer; max-width: 100%; min-width: 0;
+}
+.phone-country:focus-visible { border-color: var(--green); }
+.phone input {
+  font: 400 0.95rem/1.4 var(--font-body), system-ui, sans-serif; color: var(--fg);
+  padding: 0.7rem 0.9rem; border-radius: 10px; border: 1.5px solid var(--line);
+  background: var(--bg); min-width: 0; width: 100%; font-variant-numeric: tabular-nums;
+}
+.phone input:focus, .phone-country:focus { border-color: var(--green); outline: none; }
+.phone.invalid input, .phone.invalid .phone-country {
+  border-color: #ff4d4f; background: color-mix(in srgb, #ff4d4f 8%, var(--bg));
+}
+@media (max-width: 480px) { .phone { grid-template-columns: 1fr; } }
