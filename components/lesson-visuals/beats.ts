@@ -7,7 +7,7 @@ import type { Beat } from "./StoryBeats";
 // explains it lives in this map. StoryBeats paces both (3.6s minimum hold, and
 // the learner can step back at any time), so nothing here needs to be timed to
 // the millisecond — `at` only sets the order.
-export const BEATS: Record<string, Beat[]> = {
+const COURSE_BEATS: Record<string, Beat[]> = {
   // ---- Course 2: Tokens --------------------------------------------------
   "token-split": [
     { at: 0, text: "Ten letters: s t r a w b e r r y." },
@@ -407,3 +407,133 @@ export const BEATS: Record<string, Beat[]> = {
     { at: 2, text: "You keep the thinking. That is the whole rule." },
   ],
 }
+
+// ---- Course 8: AI and trust --------------------------------------------
+const TRUST: Record<string, Beat[]> = {
+  diffusion: [
+    { at: 0, text: "Start with pure noise." },
+    { at: 2, text: "Remove a little of it. Then a little more." },
+    { at: 4, text: "Your prompt steers what appears: a cat, watercolour." },
+    { at: 6, text: "Nothing was copied — it is new pixels." },
+  ],
+  "not-search": [
+    { at: 0, text: "A search engine finds a picture that already exists." },
+    { at: 2, text: "An image model writes a new one." },
+    { at: 4, text: "So invented faces and impossible maps come free." },
+  ],
+  deepfake: [
+    { at: 0, text: "A familiar voice, an unknown number." },
+    { at: 2, text: "Three seconds of audio is enough to copy it." },
+    { at: 4, text: "The voice matches. Nothing else has been checked." },
+    { at: 6, text: "Hang up and call back on a number you already have." },
+  ],
+  c2pa: [
+    { at: 0, text: "Cameras and editors can sign a record of what happened to a file." },
+    { at: 2, text: "Those are Content Credentials." },
+    { at: 4, text: "Screenshot it and the record is gone." },
+    { at: 6, text: "A missing record proves nothing. A present one tells you a lot." },
+  ],
+  "feed-rank": [
+    { at: 0, text: "A feed is a prediction: what will you watch next?" },
+    { at: 2, text: "Your behaviour is the training signal." },
+    { at: 4, text: "The loud clip outranks the documentary." },
+    { at: 6, text: "Not because it is better — because you are likelier to finish it." },
+  ],
+  bubble: [
+    { at: 0, text: "Day one: twelve creators." },
+    { at: 2, text: "Watch the same kind of thing and the prediction narrows." },
+    { at: 4, text: "By day ninety it may be four." },
+    { at: 6, text: "Engagement is not the same as what serves you." },
+  ],
+  "bias-data": [
+    { at: 0, text: "The model learns whatever the examples show." },
+    { at: 2, text: "Including who the photos say does which job." },
+    { at: 4, text: "Nobody wrote that rule in." },
+    { at: 6, text: "It arrived inside the data." },
+  ],
+  "bias-error": [
+    { at: 0, text: "One system, one average score." },
+    { at: 2, text: "Broken down by group, the errors are not equal." },
+    { at: 4, text: "The average hides the people an error hurts most." },
+    { at: 6, text: "So ask: accurate for whom?" },
+  ],
+  benchmark: [
+    { at: 0, text: "Two models, one exam, two impressive scores." },
+    { at: 2, text: "The exam is fixed, and it may be in the training data." },
+    { at: 4, text: "Your task is not on that exam." },
+    { at: 6, text: "A score is evidence about a test, not about your job." },
+  ],
+  "model-card": [
+    { at: 0, text: "Serious labs publish a model card." },
+    { at: 2, text: "Training cut-off. What data went in. Safety tests." },
+    { at: 4, text: "And the limits: what it should not be used for." },
+    { at: 6, text: "Read the limitations first." },
+  ],
+};
+
+// ---- Course 9: AI in your life, safely ----------------------------------
+const SAFELY: Record<string, Beat[]> = {
+  companion: [
+    { at: 0, text: "You tell it about a friend." },
+    { at: 2, text: "It takes your side, instantly." },
+    { at: 4, text: "It is trained on what keeps people talking." },
+    { at: 6, text: "A friend who never disagrees is not being honest." },
+  ],
+  dependence: [
+    { at: 0, text: "It is awake at three in the morning." },
+    { at: 2, text: "It never gets bored of you. That is genuinely useful." },
+    { at: 4, text: "But it can quietly replace the harder conversation." },
+    { at: 6, text: "Use it for practice, not instead." },
+  ],
+  "voice-scam": [
+    { at: 0, text: "A panicked call from someone who sounds like family." },
+    { at: 2, text: "Urgent. Secret. An unknown number." },
+    { at: 4, text: "A few seconds of video was all it took to copy the voice." },
+    { at: 6, text: "Urgency is the attack — it is there so you don't check." },
+  ],
+  "scam-checks": [
+    { at: 0, text: "Hang up. Call back on a number you already have." },
+    { at: 2, text: "Ask something only the real person would know." },
+    { at: 4, text: "Agree a family code word before you ever need one." },
+    { at: 6, text: "Never pay by gift card, crypto or instant transfer." },
+  ],
+  temperature: [
+    { at: 0, text: "Same prompt, three runs." },
+    { at: 2, text: "Three different answers." },
+    { at: 4, text: "It picks from a spread of likely next words." },
+    { at: 6, text: "Low temperature: careful. High: adventurous." },
+  ],
+  miscalibrated: [
+    { at: 0, text: "It sounds completely sure." },
+    { at: 2, text: "On rare facts, that is often wrong." },
+    { at: 4, text: "'Definitely' is a word choice, not a measurement." },
+    { at: 6, text: "Don't ask if it is sure. Ask for the source." },
+  ],
+  "agent-loop": [
+    { at: 0, text: "An agent is a model with tools." },
+    { at: 2, text: "It plans a step, acts, reads the result, plans again." },
+    { at: 4, text: "Some steps cannot be undone." },
+    { at: 6, text: "Give it the smallest permissions that do the job." },
+  ],
+  injection: [
+    { at: 0, text: "The agent reads a web page." },
+    { at: 2, text: "The page contains an instruction." },
+    { at: 4, text: "The model cannot tell your words from a stranger's." },
+    { at: 6, text: "Outside text is data to read, never orders to follow." },
+  ],
+  copyright: [
+    { at: 0, text: "A picture made entirely by a model may have no author." },
+    { at: 2, text: "No human author can mean no copyright." },
+    { at: 4, text: "Copying a style is legal in many places — and still a question of consent." },
+    { at: 6, text: "Your school's rules are a separate set. They still apply." },
+  ],
+  "ai-act": [
+    { at: 0, text: "The EU AI Act is being phased in now." },
+    { at: 2, text: "A system must tell you when you are talking to an AI." },
+    { at: 4, text: "Synthetic media must be labelled as generated or altered." },
+    { at: 6, text: "Expect labels — and keep asking where a file came from." },
+  ],
+};
+
+// One lookup for the whole app: courses 1–7 above, plus 8 and 9.
+export const BEATS: Record<string, Beat[]> = { ...COURSE_BEATS, ...TRUST, ...SAFELY };

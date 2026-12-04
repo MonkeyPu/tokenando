@@ -302,8 +302,8 @@ export default function Landing() {
             set of lesson questions unless a school adds its own key.
           </li>
           <li>
-            <b>Accounts are pseudonymous.</b> A username and a password — no email address,
-            no birthdate, no photos.
+            <b>No photos, no location, no ads.</b> A name, an email, an age and an optional
+            phone number — nothing else, and never sold.
           </li>
           <li>
             <b>Progress you can see.</b> Each account keeps a lesson trail and a streak, so
