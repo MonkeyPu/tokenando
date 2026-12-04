@@ -6,6 +6,8 @@ import { lessons as integrity } from "./content/integrity";
 import { lessons as chooseAModel } from "./content/choose-a-model";
 import { lessons as effects } from "./content/effects";
 import { lessons as localLlms } from "./content/local-llms";
+import { lessons as trust } from "./content/trust";
+import { lessons as safely } from "./content/safely";
 
 export const courses: Course[] = [
   {
@@ -64,11 +66,24 @@ export const courses: Course[] = [
     lessons: localLlms,
   },
   {
+    slug: "ai-and-trust",
+    title: "AI and trust",
+    blurb: "Images, feeds, bias and benchmark scores: how to tell what is being sold.",
+    lessons: trust,
+    sources: [
+      "C2PA. \"Content Credentials\" specification, 2026.",
+      "European Commission. \"AI Act: regulatory framework,\" phased application 2025-2027.",
+    ],
+  },
+  {
     slug: "ai-in-your-life",
-    title: "AI in your life",
-    blurb: "Put AI to work on homework, hobbies and habits.",
-    lessons: [],
-    comingSoon: true,
+    title: "AI in your life, safely",
+    blurb: "Companions, scams, agents and your rights — the AI you actually meet.",
+    lessons: safely,
+    sources: [
+      "European Commission. \"AI Act: regulatory framework,\" phased application 2025-2027.",
+      "US Copyright Office. \"Copyright and Artificial Intelligence,\" Report Part 2.",
+    ],
   },
   {
     slug: "make-your-app",

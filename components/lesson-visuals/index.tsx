@@ -76,6 +76,30 @@ import {
   CloudWhen,
 } from "./local";
 import {
+  Diffusion,
+  NotSearch,
+  Deepfake,
+  C2pa,
+  FeedRank,
+  Bubble,
+  BiasData,
+  BiasError,
+  Benchmark,
+  ModelCard,
+} from "./trust";
+import {
+  Companion,
+  Dependence,
+  VoiceScam,
+  ScamChecks,
+  Temperature,
+  Miscalibrated,
+  AgentLoop,
+  Injection,
+  Copyright,
+  AiAct,
+} from "./safely";
+import {
   PromptLazy,
   PromptFour,
   ConfidentClaim,
@@ -172,6 +196,28 @@ export const VISUALS: Record<string, ComponentType<{ look: Look }>> = {
   "effort-skill": EffortSkill,
   "mit-study": MitStudy,
   "good-rule": GoodRule,
+  // Course 8: AI and trust
+  diffusion: Diffusion,
+  "not-search": NotSearch,
+  deepfake: Deepfake,
+  c2pa: C2pa,
+  "feed-rank": FeedRank,
+  bubble: Bubble,
+  "bias-data": BiasData,
+  "bias-error": BiasError,
+  benchmark: Benchmark,
+  "model-card": ModelCard,
+  // Course 9: AI in your life, safely
+  companion: Companion,
+  dependence: Dependence,
+  "voice-scam": VoiceScam,
+  "scam-checks": ScamChecks,
+  temperature: Temperature,
+  miscalibrated: Miscalibrated,
+  "agent-loop": AgentLoop,
+  injection: Injection,
+  copyright: Copyright,
+  "ai-act": AiAct,
 };
 
 export default function LessonVisual({
