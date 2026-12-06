@@ -2,26 +2,27 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Logo from "./Logo";
 
 /**
  * The app's wordmark, pinned to the top-left corner.
  *
- * Two brands in one line, deliberately: "Tokenando" is the parent company, so
- * it keeps the parent's font (Inter, tight tracking, plain weight — the same
- * face tokenando.ai loads). "junior" is the kids' product, so it stays in the
- * app's display face (Fredoka). The contrast is the point: the grown-up name in
- * the grown-up font, the child brand in the playful one.
+ * The parent's name is the supplied artwork, inlined by <Logo> so it inherits the text
+ * colour. "junior" stays in the app's display face — the contrast between the two still
+ * carries the design.
  *
- * Hidden on /login, where the hero already shows the wordmark — one logo per
- * screen, not two.
+ * It links back to the front page (the marketing page at / that people see before they
+ * sign in), so a signed-in learner can always get back out to it.
+ *
+ * Hidden on /login, where the hero already shows the wordmark — one logo per screen.
  */
 export default function Wordmark() {
   const pathname = usePathname();
   if (pathname === "/login") return null;
 
   return (
-    <Link href="/courses" className="brand" aria-label="Tokenando Junior — home">
-      <span className="brand-main">Tokenando</span>
+    <Link href="/" className="brand" aria-label="Tokenando Junior — home">
+      <Logo className="brand-logo" />
       <span className="brand-junior">junior</span>
     </Link>
   );

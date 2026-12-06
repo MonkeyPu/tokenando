@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { LOOKS } from "@/lib/assistant";
 import Mascot from "@/components/Mascot";
+import Logo from "@/components/Logo";
 import BirthdayField from "@/components/BirthdayField";
 import PhoneField, { type PhoneState } from "@/components/PhoneField";
 import { MIN_AGE, ageOn, isoDate, parseDmy } from "@/lib/birthday";
@@ -137,7 +138,7 @@ export default function LoginPage() {
   return (
     <div className="login">
       <section className="login-hero">
-        <div className="wordmark">tokenando <b>junior</b></div>
+        <div className="wordmark"><Logo className="wordmark-logo" /> <b>junior</b></div>
         <Mascot look={LOOKS[0]} mood="wave" size={130} />
         <h1>AI is built from tokens.</h1>
         <div className="tokens" aria-hidden>
