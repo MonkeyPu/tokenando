@@ -321,6 +321,17 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* The other half of the brand: live token prices, on the main site. */}
+      <section className="lp-price" data-reveal aria-label="Token prices">
+        <div>
+          <h2>Track Token Prices with Tokenando</h2>
+          <p>Live prices for the tokens these lessons are named after — no account, nothing to install.</p>
+        </div>
+        <a className="btn" href="https://tokenando.ai" target="_blank" rel="noopener noreferrer">
+          Open tokenando.ai
+        </a>
+      </section>
+
       <footer className="lp-foot">
         <span><b>tokenando</b> junior</span>
         <span className="lp-foot-note">© 2026 Tokenando Junior</span>

@@ -1231,11 +1231,14 @@ a.btn { display: inline-block; text-align: center; }
   background: var(--surface); box-shadow: 0 22px 50px -30px rgba(0, 0, 0, 0.9);
   transition: border-color 0.22s ease, translate 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease;
 }
-.lp-card:nth-child(1) { transform: rotate(-9deg) translate(-23rem, 1.8rem) scale(0.92); opacity: 0.86; }
-.lp-card:nth-child(2) { transform: rotate(-4.5deg) translate(-11.5rem, 0.5rem) scale(0.96); opacity: 0.94; }
-.lp-card:nth-child(3) { transform: translate(0, -0.6rem); z-index: 2; }
-.lp-card:nth-child(4) { transform: rotate(4.5deg) translate(11.5rem, 0.5rem) scale(0.96); opacity: 0.94; }
-.lp-card:nth-child(5) { transform: rotate(9deg) translate(23rem, 1.8rem) scale(0.92); opacity: 0.86; }
+/* Stacked so the fan is symmetric: the middle card sits on top, and each pair
+   either side of it overlaps inwards (4 over 5, 2 over 1). Without the explicit
+   z-index the browser paints in DOM order, which sinks card 4 under card 5. */
+.lp-card:nth-child(1) { transform: rotate(-9deg) translate(-23rem, 1.8rem) scale(0.92); opacity: 0.86; z-index: 1; }
+.lp-card:nth-child(2) { transform: rotate(-4.5deg) translate(-11.5rem, 0.5rem) scale(0.96); opacity: 0.94; z-index: 2; }
+.lp-card:nth-child(3) { transform: translate(0, -0.6rem); z-index: 3; }
+.lp-card:nth-child(4) { transform: rotate(4.5deg) translate(11.5rem, 0.5rem) scale(0.96); opacity: 0.94; z-index: 2; }
+.lp-card:nth-child(5) { transform: rotate(9deg) translate(23rem, 1.8rem) scale(0.92); opacity: 0.86; z-index: 1; }
 .lp-card:hover {
   translate: 0 -12px; border-color: color-mix(in srgb, var(--green) 55%, var(--line));
   box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.95), 0 0 0 4px color-mix(in srgb, var(--green) 10%, transparent);
@@ -1341,6 +1344,19 @@ a.btn { display: inline-block; text-align: center; }
 .lp-final h2 { margin: 0; }
 .lp-final .lp-sub { margin: 1rem auto 0; }
 
+/* Outbound link to the token price tracker: one line and one button, between
+   the closing call to action and the footer. */
+.lp-price {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.4rem;
+  max-width: 66rem; margin: 0 auto 3.5rem; padding: 1.6rem 2rem;
+  border: 1px solid var(--line); border-radius: 20px; background: var(--surface);
+}
+.lp-price h2 { margin: 0; font-size: 1.15rem; }
+.lp-price p { margin: 0.4rem 0 0; max-width: 32rem; color: var(--muted); font-size: 0.92rem; }
+@media (max-width: 640px) {
+  .lp-price { margin-bottom: 2.5rem; padding: 1.3rem 1.4rem; }
+}
+
 .lp-foot {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem;
   max-width: 66rem; margin: 0 auto; padding: 1.8rem 1.5rem 3rem;
@@ -1360,11 +1376,11 @@ a.btn { display: inline-block; text-align: center; }
 @media (min-width: 761px) and (max-width: 1100px) {
   .lp-deck { height: 21rem; }
   .lp-card { width: 14.5rem; height: 18rem; }
-  .lp-card:nth-child(1) { transform: rotate(-8deg) translate(-15.5rem, 1.6rem) scale(0.9); }
-  .lp-card:nth-child(2) { transform: rotate(-4deg) translate(-7.8rem, 0.4rem) scale(0.95); }
-  .lp-card:nth-child(3) { transform: translate(0, -0.5rem); }
-  .lp-card:nth-child(4) { transform: rotate(4deg) translate(7.8rem, 0.4rem) scale(0.95); }
-  .lp-card:nth-child(5) { transform: rotate(8deg) translate(15.5rem, 1.6rem) scale(0.9); }
+  .lp-card:nth-child(1) { transform: rotate(-8deg) translate(-15.5rem, 1.6rem) scale(0.9); z-index: 1; }
+  .lp-card:nth-child(2) { transform: rotate(-4deg) translate(-7.8rem, 0.4rem) scale(0.95); z-index: 2; }
+  .lp-card:nth-child(3) { transform: translate(0, -0.5rem); z-index: 3; }
+  .lp-card:nth-child(4) { transform: rotate(4deg) translate(7.8rem, 0.4rem) scale(0.95); z-index: 2; }
+  .lp-card:nth-child(5) { transform: rotate(8deg) translate(15.5rem, 1.6rem) scale(0.9); z-index: 1; }
 }
 
 /* Below 760 the fixed pill would collide with the wordmark and theme toggle:

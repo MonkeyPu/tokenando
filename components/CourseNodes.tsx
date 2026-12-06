@@ -89,7 +89,6 @@ export default function CourseNodes({ items }: { items: CourseNode[] }) {
                       {c.count} lessons
                       {finished > 0 && ` · ${finished} done`}
                     </span>
-                    <span className="course-go" aria-hidden>→</span>
                   </span>
                 </Link>
               )}
