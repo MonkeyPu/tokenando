@@ -16,7 +16,7 @@ export default function Logo({ className }: { className?: string }) {
   return (
     <svg
       className={className}
-      viewBox="2594 974 6307 439"
+      viewBox="0 0 6309 441"
       role="img"
       aria-label="Tokenando"
       shapeRendering="geometricPrecision"
