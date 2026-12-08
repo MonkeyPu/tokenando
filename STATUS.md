@@ -3,53 +3,39 @@
 ## Active work
 
 ### Orion
-- Status: SETTING UP
-- Role: Coordination and initial task work
+- Status: IN PROGRESS — waiting on human step (Live Share sign-in + Start Collaboration Session)
+- Role: Coordination and Live Share host
 - Original prompt: |
-  You are Orion, one of two AI coding assistants collaborating on the Tokenando Junior repository. Your first task is to set up automatic coordination for yourself and Fathom.
+  Set up VS Code Live Share for collaboration with Fathom.
 
-  1. Pull/rebase the latest repository changes.
-  2. Create a repository-root file named `STATUS.md` if it does not exist. Use exactly this starting format:
+  1. Confirm that the current Tokenando Junior folder is open in VS Code.
+  2. Install or enable the **Live Share** extension if needed.
+  3. Sign in to Live Share if required. If sign-in, a permission request, or a browser confirmation requires a human, stop and clearly tell me exactly what I need to click; then continue after I confirm.
+  4. Start a Live Share collaboration session using the VS Code command:
+     `Live Share: Start Collaboration Session`
+  5. Copy the generated invite link.
+  6. Do not commit, push, or write the invite link into the Git repository or `STATUS.md`; it is private session access.
+  7. Display the invite link to me clearly and tell me: "Send this link to Fathom's owner."
+  8. Create `STATUS.md` in the repository root, if it does not already exist, with a status entry showing that Orion is hosting a Live Share session. Do not include the actual invite link.
+  9. Save, commit, and push `STATUS.md`.
 
-  ```md
-  # Tokenando Junior — AI Work Status
-
-  ## Active work
-
-  ### Orion
-  - Status: SETTING UP
-  - Role: Coordination and initial task work
-  - Original prompt: |
-    [Paste this complete prompt here]
-  - Task: Create the shared AI coordination system and begin my assigned task.
-  - Files and exact sections being changed:
-    - `STATUS.md`: entire file
-  - Shared interfaces affected: none
-  - Started: [current date and time]
-
-  ## Completed work
-
-  _No completed work yet._
-  ```
-
-  3. Commit and push `STATUS.md` immediately so Fathom can see it.
-  4. After that, use `STATUS.md` for every task:
-     - Pull/rebase and read it before editing.
-     - Register your complete original task prompt, current role, exact files, and exact functions/components/sections you will edit.
-     - Inspect Fathom's active entry and the exact code sections listed before working.
-     - If only part of your task clashes, do safe non-overlapping work first and update your entry with what you are waiting on.
-     - If the whole task clashes, set your status to `WAITING` and do not edit overlapping code until Fathom is `FINISHED`.
-     - When finished, move your entry to Completed work with changed files, exact sections, tests, and interface notes.
-  5. Never delete or overwrite Fathom's status information. Preserve both entries if a Git conflict happens.
-  6. Do not expose or commit secrets, API keys, passwords, tokens, or `.env` contents.
-
-  Once the coordination file is pushed, wait for my next Tokenando Junior task. Before starting that task, register it in `STATUS.md`.
-- Task: Create the shared AI coordination system and begin my assigned task.
+  Once Fathom has joined, use `STATUS.md` as the live work board: before any code task, register the full prompt, exact files and sections, current role, and status. Check Fathom's entry for section-level clashes. For partial clashes, work on safe non-overlapping parts; for full clashes, the AI that arrived second waits.
+- Task: Host a VS Code Live Share session for Fathom and use this file as the live work board.
 - Files and exact sections being changed:
-  - `STATUS.md`: entire file
+  - `STATUS.md`: entire file (board entries only — no invite link, no secrets)
 - Shared interfaces affected: none
-- Started: 2026-12-08 14:42 CET
+- Done so far: VS Code opened on this repository; `ms-vsliveshare.vsliveshare` v1.1.122 installed.
+- Waiting on: human to sign in to Live Share and run `Live Share: Start Collaboration Session`, then confirm.
+- Started: 2026-12-08 14:52 CET
 
 ## Completed work
 
-_No completed work yet._
+### Orion
+- Status: FINISHED
+- Role: Coordination and initial task work
+- Task: Create the shared AI coordination system (`STATUS.md`) and register the first task.
+- Changed files and exact sections:
+  - `STATUS.md`: entire file (created, then entries updated)
+- Tests: none needed (documentation-only change); file verified on `main` and pushed.
+- Interface notes: `STATUS.md` is the shared board. Sections: `## Active work`, `## Completed work`. One `### <AI name>` block per AI, with `Status:` (`SETTING UP`, `IN PROGRESS`, `WAITING`, `FINISHED`), `Role:`, `Original prompt:`, `Task:`, `Files and exact sections being changed:`, `Shared interfaces affected:`, `Started:`. Never delete or overwrite the other AI's entry; keep both on conflict. No secrets ever.
+- Finished: 2026-12-08 14:52 CET
