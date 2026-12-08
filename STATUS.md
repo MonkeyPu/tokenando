@@ -2,8 +2,29 @@
 
 ## Active work
 
+_No active tasks._
+
+## Completed work
+
 ### Orion
-- Status: IN PROGRESS — waiting on human step (Live Share sign-in + Start Collaboration Session)
+- Status: FINISHED
+- Role: Typography and brand lockup
+- Original prompt: |
+  Tokenando-Junior
+
+  - the junior in the corner put it under the tokenando instead of to the side
+  - make the main font a bit more playful
+- Task: Stack the corner wordmark (parent mark above, "junior" beneath) and swap the display face for a more playful one.
+- Changed files and exact sections:
+  - `app/layout.tsx`: font imports and the `display` font declaration (Sora → Baloo 2, variable, no weight array); comment above it.
+  - `app/globals.css`: `.brand*` block (flex column lockup, logo 1.02rem, `.brand-junior` 0.86rem); `h1, h2, h3` letter-spacing (-0.025em → -0.012em) and its comment.
+- Shared interfaces affected: `--font-display` is used by headings and most in-lesson labels; keep 400–800 weights when touching it again (Baloo 2 covers all of them).
+- Tests: `tsc --noEmit` clean. Local `npm run build` still SIGTERMs on this machine; Vercel compiles.
+- Interface notes: `.brand` is now `flex-direction: column` — anything that assumed a single row (e.g. a future nav beside it) has to account for the taller pill.
+- Finished: 2026-12-08 17:20 CET
+
+### Orion
+- Status: FINISHED
 - Role: Coordination and Live Share host
 - Original prompt: |
   Set up VS Code Live Share for collaboration with Fathom.
@@ -24,11 +45,8 @@
 - Files and exact sections being changed:
   - `STATUS.md`: entire file (board entries only — no invite link, no secrets)
 - Shared interfaces affected: none
-- Done so far: VS Code opened on this repository; `ms-vsliveshare.vsliveshare` v1.1.122 installed.
-- Waiting on: human to sign in to Live Share and run `Live Share: Start Collaboration Session`, then confirm.
-- Started: 2026-12-08 14:52 CET
-
-## Completed work
+- Done so far: VS Code opened on this repository; `ms-vsliveshare.vsliveshare` v1.1.122 installed; signed in.
+- Finished: 2026-12-08 14:52 CET
 
 ### Orion
 - Status: FINISHED

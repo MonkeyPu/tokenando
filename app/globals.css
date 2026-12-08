@@ -18,9 +18,9 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--fg); }
 body { font-family: var(--font-body), system-ui, sans-serif; line-height: 1.5; }
-/* Sora is geometric: at display sizes it needs negative tracking to read as a
-   product headline instead of loose lettering. */
-h1, h2, h3 { font-family: var(--font-display), system-ui, sans-serif; line-height: 1.1; letter-spacing: -0.025em; margin: 0; }
+/* The display face is rounded, so it needs far less negative tracking than a
+   geometric one: just enough to stop headlines reading loose. */
+h1, h2, h3 { font-family: var(--font-display), system-ui, sans-serif; line-height: 1.1; letter-spacing: -0.012em; margin: 0; }
 a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 
@@ -267,23 +267,27 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- Wordmark, pinned to the corner --------------------------------- */
 /* "Tokenando" is the parent company, so it keeps the parent's face (Inter, the
-   font tokenando.ai loads, tight tracking). "junior" stays in the app's rounded
-   display face — the contrast between the two is the whole design. */
+   font tokenando.ai loads, tight tracking). "junior" sits under it in the app's
+   rounded display face — the contrast between the two is the whole design. */
 .brand {
   position: fixed; top: 1rem; left: 1.15rem; z-index: 11;
-  /* The parent's name is artwork now, so the pill aligns on centres, not baselines. */
-  display: flex; align-items: center; gap: 0.45rem;
-  padding: 0.4rem 0.75rem; border-radius: 999px; border: 2px solid transparent;
+  /* Stacked lockup: the parent's name as artwork, "junior" directly beneath it.
+     Side by side, the two read as one run of words — the child brand has to sit
+     under the parent to read as a name, not a suffix. */
+  display: flex; flex-direction: column; align-items: center; gap: 0.16rem;
+  padding: 0.42rem 0.7rem 0.45rem; border-radius: 16px; border: 2px solid transparent;
   background: color-mix(in srgb, var(--bg) 74%, transparent);
   backdrop-filter: blur(6px);
   transition: border-color 0.16s ease, translate 0.16s ease;
 }
 .brand:hover { border-color: var(--line); translate: 0 -1px; }
 /* The supplied artwork, inlined so its ink follows the text colour. Line art at
-   this size is hairlines, so it gets a little more room than the type did. */
-.brand-logo { height: 1.12rem; width: auto; display: block; flex: none; }
+   this size is hairlines, so it stays just above 1rem tall. */
+.brand-logo { height: 1.02rem; width: auto; display: block; flex: none; }
 .brand-junior {
-  font: 600 1.12rem var(--font-display), system-ui, sans-serif;
+  font: 600 0.86rem var(--font-display), system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  line-height: 1;
   color: var(--green);
 }
 /* Bright green on white is unreadable; the child brand needs the darker ink. */

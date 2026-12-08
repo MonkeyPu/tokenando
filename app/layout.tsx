@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { Inter, Sora } from "next/font/google";
+import { Inter, Baloo_2 } from "next/font/google";
 import "./globals.css";
 import ThemeToggle from "@/components/ThemeToggle";
 import PointerGlow from "@/components/PointerGlow";
 import Wordmark from "@/components/Wordmark";
 
-// Display: Sora — geometric, crisp, reads as a software product rather than a
-// toy. Body: Inter, the same face the parent site (tokenando.ai) uses, so text
-// and the wordmark share a skeleton.
-const display = Sora({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-display" });
+// Display: Baloo 2 — rounded, friendly, still geometric enough to hold a headline.
+// It replaced Sora: correct and crisp, but it read as enterprise software rather
+// than a course for younger teens. Body: Inter, the same face the parent site
+// (tokenando.ai) uses, so paragraphs and the wordmark share a skeleton.
+const display = Baloo_2({ subsets: ["latin"], variable: "--font-display" });
 const body = Inter({ subsets: ["latin"], variable: "--font-body" });
 const brand = Inter({ subsets: ["latin"], variable: "--font-brand" });
 
