@@ -8,6 +8,21 @@ _No active tasks._
 
 ### Orion
 - Status: FINISHED
+- Role: Brand lockup refinement
+- Original prompt: |
+  Tokenando-Junior
+
+  - make it be under on the left, not in the centre, make it a tiny bit bigger. include the login page too
+- Task: Left-align "junior" under the parent mark, enlarge it slightly, and give `/login` the same stacked lockup.
+- Changed files and exact sections:
+  - `app/globals.css`: `.brand` (`align-items: center` → `flex-start`); `.brand-junior` (0.86rem → 0.94rem); the `.wordmark*` block (login hero) is now a stacked column, `.wordmark b` replaced by `.wordmark-junior`.
+  - `app/login/page.tsx`: hero wordmark markup — logo plus `<span className="wordmark-junior">junior</span>`.
+- Shared interfaces affected: `.wordmark b` no longer exists; use `.wordmark-junior` there.
+- Tests: `tsc --noEmit` clean. Local `npm run build` still SIGTERMs on this machine; Vercel compiles.
+- Finished: 2026-12-08
+
+### Orion
+- Status: FINISHED
 - Role: Typography and brand lockup
 - Original prompt: |
   Tokenando-Junior

@@ -100,11 +100,13 @@ a { color: inherit; text-decoration: none; }
 /* Login */
 .login { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; }
 .login-hero { padding: 4rem; display: flex; flex-direction: column; justify-content: center; gap: 2rem; background: var(--surface); }
-.wordmark { font: 700 1.3rem var(--font-display), system-ui, sans-serif; display: flex; align-items: center; gap: 0.45rem; letter-spacing: -0.03em; }
+/* The same stacked lockup as the corner mark: parent above, "junior" directly
+   beneath and flush left, so hero and corner read as one brand. */
+.wordmark { display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; }
 /* The parent's name is the supplied artwork, inline so its ink follows the text colour. */
 .wordmark-logo { height: 1.5rem; width: auto; max-width: 100%; display: block; flex: none; }
-.wordmark b { color: var(--green); font-weight: 600; }
-:root[data-theme="light"] .wordmark b { color: var(--fg); background: var(--green); padding: 0 0.3rem; border-radius: 6px; }
+.wordmark-junior { font: 600 1.05rem var(--font-display), system-ui, sans-serif; letter-spacing: 0.04em; line-height: 1; color: var(--green); }
+:root[data-theme="light"] .wordmark-junior { color: #178c0c; }
 .login-hero h1 { font-size: clamp(2.2rem, 4.5vw, 3.6rem); font-weight: 600; letter-spacing: -0.035em; max-width: 12ch; }
 .tokens { display: flex; flex-wrap: wrap; gap: 0.5rem; max-width: 30rem; }
 .token { font: 500 1.1rem var(--font-display), system-ui, sans-serif; letter-spacing: -0.01em; padding: 0.25rem 0.65rem; border: 1.5px solid var(--green); border-radius: 9px; }
@@ -274,7 +276,9 @@ a { color: inherit; text-decoration: none; }
   /* Stacked lockup: the parent's name as artwork, "junior" directly beneath it.
      Side by side, the two read as one run of words — the child brand has to sit
      under the parent to read as a name, not a suffix. */
-  display: flex; flex-direction: column; align-items: center; gap: 0.16rem;
+  /* Stacked and flush left: "junior" hangs from the parent mark's left edge, so
+     the two read as one lockup rather than a label floating under the middle. */
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0.16rem;
   padding: 0.42rem 0.7rem 0.45rem; border-radius: 16px; border: 2px solid transparent;
   background: color-mix(in srgb, var(--bg) 74%, transparent);
   backdrop-filter: blur(6px);
@@ -285,7 +289,7 @@ a { color: inherit; text-decoration: none; }
    this size is hairlines, so it stays just above 1rem tall. */
 .brand-logo { height: 1.02rem; width: auto; display: block; flex: none; }
 .brand-junior {
-  font: 600 0.86rem var(--font-display), system-ui, sans-serif;
+  font: 600 0.94rem var(--font-display), system-ui, sans-serif;
   letter-spacing: 0.04em;
   line-height: 1;
   color: var(--green);

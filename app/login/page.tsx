@@ -138,7 +138,10 @@ export default function LoginPage() {
   return (
     <div className="login">
       <section className="login-hero">
-        <div className="wordmark"><Logo className="wordmark-logo" /> <b>junior</b></div>
+        <div className="wordmark">
+          <Logo className="wordmark-logo" />
+          <span className="wordmark-junior">junior</span>
+        </div>
         <Mascot look={LOOKS[0]} mood="wave" size={130} />
         <h1>AI is built from tokens.</h1>
         <div className="tokens" aria-hidden>
