@@ -105,7 +105,7 @@ a { color: inherit; text-decoration: none; }
 .wordmark { display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; }
 /* The parent's name is the supplied artwork, inline so its ink follows the text colour. */
 .wordmark-logo { height: 1.5rem; width: auto; max-width: 100%; display: block; flex: none; }
-.wordmark-junior { font: 600 1.05rem var(--font-display), system-ui, sans-serif; letter-spacing: 0.04em; line-height: 1; color: var(--green); }
+.wordmark-junior { font: 600 1.2rem var(--font-display), system-ui, sans-serif; letter-spacing: 0.035em; line-height: 1; color: var(--green); }
 :root[data-theme="light"] .wordmark-junior { color: #178c0c; }
 .login-hero h1 { font-size: clamp(2.2rem, 4.5vw, 3.6rem); font-weight: 600; letter-spacing: -0.035em; max-width: 12ch; }
 .tokens { display: flex; flex-wrap: wrap; gap: 0.5rem; max-width: 30rem; }
@@ -289,8 +289,11 @@ a { color: inherit; text-decoration: none; }
    this size is hairlines, so it stays just above 1rem tall. */
 .brand-logo { height: 1.02rem; width: auto; display: block; flex: none; }
 .brand-junior {
-  font: 600 0.94rem var(--font-display), system-ui, sans-serif;
-  letter-spacing: 0.04em;
+  /* Held a touch larger than the parent mark's own weight: at this size the
+     line art is a thin word, so "junior" has to carry more of the lockup than
+     its length suggests. */
+  font: 600 1.12rem var(--font-display), system-ui, sans-serif;
+  letter-spacing: 0.035em;
   line-height: 1;
   color: var(--green);
 }

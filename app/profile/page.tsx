@@ -32,7 +32,11 @@ export default function ProfilePage() {
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
       const u = data.session?.user;
-      if (u) setUsername((u.user_metadata?.display_name as string) || (u.email ?? "").split("@")[0]);
+      if (u) setUsername(
+        (u.user_metadata?.display_name as string) ||
+        (u.user_metadata?.username as string) ||
+        (u.email ?? "").split("@")[0],
+      );
     });
   }, []);
 

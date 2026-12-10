@@ -8,6 +8,24 @@ _No active tasks._
 
 ### Orion
 - Status: FINISHED
+- Role: Wordmark size + username-only accounts
+- Original prompt: |
+  Tokenando-Junior
+
+  - make the “junior” in the corner a bit bigger
+  - make the login not need an email, make it a simple user password, no birthday or anything, optional email for recovery. Optional display name that the app calls them, if left blank use username
+- Task: Enlarge "junior" in the corner lockup (and match the `/login` hero), and replace the email/DOB/phone signup with username + password.
+- Changed files and exact sections:
+  - `app/login/page.tsx`: whole file — username + password only; optional display name (blank falls back to username); optional email stored as `recovery_email` metadata; no birthday, no phone, no `MIN_AGE` gate. Supabase email is derived as `<username>@users.tokenandojunior.app`; a typed address still logs in, so pre-username accounts keep working.
+  - `app/globals.css`: `.brand-junior` (0.94rem → 1.12rem) and `.wordmark-junior` (1.05rem → 1.2rem, same tracking).
+  - `app/page.tsx`: the parents section's privacy bullet now describes username/password + optional recovery email.
+  - `app/profile/page.tsx`: profile name falls back to `username` metadata before splitting the email.
+- Shared interfaces affected: signup metadata is now `{ username, display_name, recovery_email }` — `date_of_birth`, `age`, `phone`, `phone_country` are no longer written. `components/BirthdayField.tsx`, `components/PhoneField.tsx` and `lib/birthday.ts` are now unused (left in place, not deleted).
+- Tests: `tsc --noEmit` clean. Supabase project has `mailer_autoconfirm: true`, so synthetic-email signup returns a session immediately (no confirmation mail). Local `npm run build` still SIGTERMs on this machine; Vercel compiles.
+- Finished: 2026-12-09
+
+### Orion
+- Status: FINISHED
 - Role: Brand lockup refinement
 - Original prompt: |
   Tokenando-Junior
