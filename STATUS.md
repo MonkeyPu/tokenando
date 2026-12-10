@@ -8,6 +8,22 @@ _No active tasks._
 
 ### Orion
 - Status: FINISHED
+- Role: Compact signup form + password reveal
+- Original prompt: |
+  Tokenando-Junior
+
+  - it takes a lot of space, put the option to the side : "Display Name (Optional)"
+  - make it more concice, maybe have 2 boxes side by side if they could fit
+  - in the password let them click the eye to show
+- Task: Tighten `/login` signup: pair the fields, move "Optional" onto the label line, add an eye toggle to the password boxes.
+- Changed files and exact sections:
+  - `app/login/page.tsx`: new `EyeButton` component; new `show` state; signup fields regrouped into two `.form-row` rows (display name | email, password | confirm); "Optional" now inside `.field-label` spans; hints shortened; login mode unchanged structurally.
+  - `app/globals.css`: added `.field-label`, `.pw`, `.pw-eye` and `.login-form .form-row`; `.form-row` gained `align-items: start`.
+- Shared interfaces affected: none — the signup metadata contract is untouched.
+- Tests: `tsc --noEmit` clean.
+
+### Orion
+- Status: FINISHED
 - Role: Wordmark size + username-only accounts
 - Original prompt: |
   Tokenando-Junior

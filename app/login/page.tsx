@@ -30,6 +30,28 @@ const normalizeUsername = (s: string) => s.trim().toLowerCase().replace(/\s+/g, 
 const authEmail = (username: string) => `${username}@${AUTH_DOMAIN}`;
 const isEmail = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
 
+/** The eye on the password boxes. Reveals both, so a typo is easy to spot. */
+function EyeButton({ show, onToggle }: { show: boolean; onToggle: () => void }) {
+  return (
+    <button
+      type="button"
+      className="pw-eye"
+      onClick={onToggle}
+      onMouseDown={(e) => e.preventDefault()}
+      aria-label={show ? "Hide password" : "Show password"}
+      aria-pressed={show}
+      title={show ? "Hide password" : "Show password"}
+    >
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+        strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z" />
+        <circle cx="12" cy="12" r="2.6" />
+        {show && <path d="M4 20 20 4" />}
+      </svg>
+    </button>
+  );
+}
+
 export default function LoginPage() {
   const router = useRouter();
   const [mode, setMode] = useState<"login" | "signup">("login");
@@ -40,6 +62,7 @@ export default function LoginPage() {
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [show, setShow] = useState(false);
 
   const signingUp = mode === "signup";
   const clean = normalizeUsername(username);
@@ -168,76 +191,83 @@ export default function LoginPage() {
         </label>
 
         {signingUp && (
-          <label className="field">
-            <span>Display name</span>
-            <span className="opt-note">Optional</span>
-            <input
-              type="text"
-              autoComplete="nickname"
-              placeholder={clean || "Your username"}
-              value={displayName}
-              onChange={(e) => setDisplayName(e.target.value)}
-            />
-            <span className="hint">What the app calls you. Leave it blank and we&rsquo;ll use your username.</span>
-          </label>
+          <div className="form-row">
+            <label className="field">
+              <span className="field-label">
+                Display name<span className="opt-note">Optional</span>
+              </span>
+              <input
+                type="text"
+                autoComplete="nickname"
+                placeholder={clean || "Your username"}
+                value={displayName}
+                onChange={(e) => setDisplayName(e.target.value)}
+              />
+            </label>
+
+            <label className={`field${recoveryBad ? " invalid" : ""}`}>
+              <span className="field-label">
+                Email<span className="opt-note">Optional</span>
+              </span>
+              <input
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                spellCheck={false}
+                placeholder="you@gmail.com"
+                value={recovery}
+                onChange={(e) => setRecovery(e.target.value)}
+                aria-invalid={recoveryBad}
+                aria-describedby={recoveryBad ? "recovery-error" : undefined}
+              />
+              {recoveryBad ? (
+                <span className="field-error" id="recovery-error">That doesn&rsquo;t look like an email address.</span>
+              ) : (
+                <span className="hint">For recovery only.</span>
+              )}
+            </label>
+          </div>
         )}
 
-        <label className={`field${tooShort ? " invalid" : ""}`}>
-          Password
-          <input
-            type="password"
-            required
-            autoComplete={signingUp ? "new-password" : "current-password"}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            aria-invalid={tooShort}
-            aria-describedby={signingUp ? "password-hint" : undefined}
-          />
-          {signingUp && (
-            <span className="hint" id="password-hint">
-              {tooShort ? `At least ${MIN_PASSWORD} characters.` : `At least ${MIN_PASSWORD} characters, and something you don't use elsewhere.`}
-            </span>
-          )}
-        </label>
-
-        {signingUp && (
-          <label className={`field${mismatch ? " invalid" : ""}`}>
-            Confirm password
-            <input
-              type="password"
-              required
-              autoComplete="new-password"
-              value={confirm}
-              onChange={(e) => setConfirm(e.target.value)}
-              aria-invalid={mismatch}
-              aria-describedby={mismatch ? "confirm-error" : undefined}
-            />
-            {mismatch && <span className="field-error" id="confirm-error">The two passwords don&rsquo;t match.</span>}
-          </label>
-        )}
-
-        {signingUp && (
-          <label className={`field${recoveryBad ? " invalid" : ""}`}>
-            <span>Email</span>
-            <span className="opt-note">Optional</span>
-            <input
-              type="email"
-              inputMode="email"
-              autoComplete="email"
-              spellCheck={false}
-              placeholder="you@gmail.com"
-              value={recovery}
-              onChange={(e) => setRecovery(e.target.value)}
-              aria-invalid={recoveryBad}
-              aria-describedby={recoveryBad ? "recovery-error" : undefined}
-            />
-            {recoveryBad ? (
-              <span className="field-error" id="recovery-error">That doesn&rsquo;t look like an email address.</span>
-            ) : (
-              <span className="hint">Only used to help you get back in. You never log in with it.</span>
+        <div className={signingUp ? "form-row" : undefined}>
+          <label className={`field${tooShort ? " invalid" : ""}`}>
+            Password
+            <div className="pw">
+              <input
+                type={show ? "text" : "password"}
+                required
+                autoComplete={signingUp ? "new-password" : "current-password"}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                aria-invalid={tooShort}
+                aria-describedby={signingUp ? "password-hint" : undefined}
+              />
+              <EyeButton show={show} onToggle={() => setShow(!show)} />
+            </div>
+            {signingUp && (
+              <span className="hint" id="password-hint">At least {MIN_PASSWORD} characters.</span>
             )}
           </label>
-        )}
+
+          {signingUp && (
+            <label className={`field${mismatch ? " invalid" : ""}`}>
+              Confirm
+              <div className="pw">
+                <input
+                  type={show ? "text" : "password"}
+                  required
+                  autoComplete="new-password"
+                  value={confirm}
+                  onChange={(e) => setConfirm(e.target.value)}
+                  aria-invalid={mismatch}
+                  aria-describedby={mismatch ? "confirm-error" : undefined}
+                />
+                <EyeButton show={show} onToggle={() => setShow(!show)} />
+              </div>
+              {mismatch && <span className="field-error" id="confirm-error">Passwords don&rsquo;t match.</span>}
+            </label>
+          )}
+        </div>
 
         {error && <p className="error" role="alert">{error}</p>}
 
